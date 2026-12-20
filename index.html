@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Royale — New Year's Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --night:#030817;--navy:#07132b;--navy2:#0b1c3b;--panel:#0b1a35;--panel2:#102447;
+ --gold:#d8b15c;--gold2:#f8e6ae;--gold3:#9c7430;--cream:#fff8e9;--muted:#9eacc5;
+ --line:rgba(216,177,92,.25);--green:#4bc69a;--red:#d76b75;--shadow:0 24px 80px #0009;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#193563 0%,#091832 36%,#030817 78%);color:var(--cream);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#f4d58c 0.7px,transparent .7px);background-size:39px 39px;mask-image:linear-gradient(to bottom,#000,transparent 75%);z-index:-1}
+button,input,textarea,select{font:inherit}button{cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:active{transform:translateY(0)}
+input,textarea,select{width:100%;border:1px solid rgba(216,177,92,.3);background:#050e20;color:#fff8e9;border-radius:12px;padding:13px 14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b15c20}
+textarea{min-height:90px;resize:vertical}label{display:block;color:#b9c3d6;font-size:.8rem;letter-spacing:.04em;margin:12px 0 7px}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.primary{border:1px solid #f5dc9b;background:linear-gradient(135deg,#f6df9e,#c3953f 58%,#a97927);color:#10182a;border-radius:12px;padding:13px 20px;font-weight:900;box-shadow:0 8px 24px #d8ad4c28}
+.secondary{border:1px solid #435574;background:linear-gradient(145deg,#172b4d,#0c1a32);color:#e8edf7;border-radius:12px;padding:12px 17px;font-weight:700}
+.outline{border:1px solid var(--line);background:#0b1a35aa;color:var(--gold2);border-radius:12px;padding:12px 17px;font-weight:700}
+.danger{border:1px solid #9a4a55;background:#54232e;color:#ffe9eb;border-radius:10px;padding:9px 12px}
+.good{border:1px solid #3b9c7a;background:#14533f;color:#e3fff4;border-radius:10px;padding:11px 15px;font-weight:800}
+.topbar{height:78px;padding:0 clamp(16px,4vw,60px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d8b15c20;background:#030817a8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:12px}.logoMark{width:42px;height:42px;border:1px solid #d8b15c80;border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:21px;box-shadow:inset 0 0 20px #d8b15c18,0 0 25px #d8b15c18}
+.logoText{font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:700;letter-spacing:.14em;color:var(--gold2);line-height:1}.logoText small{display:block;font:700 .53rem Manrope,sans-serif;letter-spacing:.32em;color:#aab8d0;margin-top:5px}
+.topRight{color:var(--muted);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+main{width:min(1180px,93vw);margin:38px auto 70px;position:relative;z-index:1}
+.screen{display:none;animation:screenIn .55s cubic-bezier(.2,.8,.2,1)}.screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+.eyebrow{text-align:center;color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;margin-bottom:12px}
+h1,h2,h3,p{margin-top:0}h1{font:600 clamp(2.7rem,7vw,5.8rem)/.95 "Cormorant Garamond",serif;letter-spacing:.035em;text-align:center;color:var(--gold2);text-shadow:0 5px 35px #d5a84830;margin:0 0 18px}
+h2{font:600 2rem "Cormorant Garamond",serif;color:var(--gold2);margin-bottom:8px}h3{font-size:1rem;color:#f5e6bf}
+.subtitle{text-align:center;color:#aebbd0;max-width:700px;margin:0 auto 30px;line-height:1.7;font-size:.93rem}
+.stepbar{display:flex;justify-content:center;align-items:center;gap:0;margin:0 auto 34px;max-width:900px}
+.step{display:flex;align-items:center;gap:9px;color:#71819d;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.step .num{width:30px;height:30px;border-radius:50%;border:1px solid #3b4b67;display:grid;place-items:center;background:#09152a;font-size:.75rem}
+.step.active{color:var(--gold2)}.step.active .num,.step.done .num{background:linear-gradient(135deg,#f3d98e,#a97927);border-color:#f6dfa0;color:#10182a}
+.step.done{color:#c6a85e}.stepLine{height:1px;width:clamp(18px,5vw,65px);background:#394967;margin:0 10px}
+.panel{background:linear-gradient(145deg,rgba(16,35,67,.94),rgba(5,14,31,.97));border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#f5d78d08,transparent 35%,transparent 75%,#f5d78d05)}
+.panel>*{position:relative}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.panelHead p{color:var(--muted);font-size:.82rem;margin:4px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field{min-width:0}.hint{font-size:.75rem;color:#8796b0;line-height:1.55;margin-top:7px}.divider{height:1px;background:linear-gradient(90deg,transparent,#b48b463b,transparent);margin:22px 0}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}.actions .right{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #d8b15c35;border-radius:99px;background:#d8b15c0d;color:#e9d39c;font-size:.73rem;font-weight:800}
+.teamEntry,.categoryEntry,.questionEntry{display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid #344765;border-radius:12px;background:#07142a;margin-top:8px}
+.teamEntry .swatch{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #d8b15c77}.teamEntry span,.categoryEntry span,.questionEntry span{flex:1;min-width:0}.teamEntry b,.categoryEntry b{display:block;overflow-wrap:anywhere}.smallbtn{padding:7px 10px;font-size:.75rem}
+.uploadZone{border:1px dashed #b58e4e88;border-radius:16px;padding:25px;text-align:center;background:radial-gradient(ellipse at center,#d8b15c0c,transparent 70%);cursor:pointer;transition:.2s}
+.uploadZone:hover{border-color:var(--gold);background:#d8b15c12}.uploadZone .icon{font-size:2rem;margin-bottom:7px}.uploadZone strong{display:block;color:var(--gold2);margin-bottom:5px}.uploadZone p{font-size:.78rem;color:var(--muted);margin:0}
+.statRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.stat{background:#07142a;border:1px solid #2e4262;padding:10px 13px;border-radius:11px;flex:1;min-width:110px}.stat b{display:block;color:var(--gold2);font-size:1.25rem}.stat small{color:#93a1b9;font-size:.68rem}
+.notice{padding:12px 14px;border:1px solid #b68b493d;background:#d8b15c0b;border-radius:12px;color:#d9c99f;font-size:.8rem;line-height:1.55}
+.wizardHero{text-align:center;padding:clamp(24px,6vw,65px) 20px 34px}.crest{font-size:clamp(2.5rem,7vw,5rem);filter:drop-shadow(0 0 22px #d8b15c55);margin:5px 0 22px}.goldRule{width:170px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto}
+.reviewTeams{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}.reviewTeam{padding:14px 20px;border-radius:12px;border:1px solid #b58d4c55;background:#0a1932;text-align:center;min-width:130px}.reviewTeam strong{display:block;color:var(--gold2);font:600 1.25rem "Cormorant Garamond",serif}.reviewTeam small{color:#8493ad}
+.scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px;margin:20px 0}.scoreCard{border:1px solid #b68b4940;border-radius:14px;padding:13px;background:linear-gradient(145deg,#12294b,#07152d);text-align:center}.scoreCard b{display:block;color:var(--gold2);font:700 2rem "Cormorant Garamond",serif}.scoreCard small{color:#9eacc5}
+.boardWrap{overflow-x:auto;padding-bottom:7px}.board{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(145px,1fr));gap:9px;min-width:max-content;width:100%}
+.catHead{min-height:78px;display:grid;place-items:center;text-align:center;padding:10px;border:1px solid #b58c4c6b;border-radius:10px;background:linear-gradient(145deg,#17345b,#0b1b38);font:700 1rem "Cormorant Garamond",serif;color:#f7e6b6;letter-spacing:.04em}
+.tile{min-height:76px;border:1px solid #9a793e88;border-radius:10px;background:linear-gradient(145deg,#173e70,#0c2450);color:#f5d987;font:700 1.8rem "Cormorant Garamond",serif;box-shadow:inset 0 1px #ffffff18,0 8px 20px #0003}
+.tile:hover:not(:disabled){background:linear-gradient(145deg,#28568d,#14315e);box-shadow:0 0 24px #d8b15c22}
+.tile.used{background:#0b1425;color:#465571;border-color:#263650;text-decoration:line-through}
+.questionPanel{text-align:center;padding:clamp(26px,6vw,70px) 22px}.questionPoints{color:var(--gold);letter-spacing:.25em;font-weight:900;font-size:.76rem}
+.doubleBanner{display:inline-block;margin:12px auto 0;padding:10px 22px;border:1px solid #ffe6a0;border-radius:999px;background:linear-gradient(110deg,#8a5c18,#f7df91,#9b6b22);color:#171326;font-weight:1000;letter-spacing:.18em;font-size:.9rem;box-shadow:0 0 30px #f4c85b77;animation:doublePulse 1s ease-in-out infinite alternate;transform-origin:center}
+@keyframes doublePulse{from{transform:scale(.97);filter:brightness(.95);box-shadow:0 0 12px #f4c85b44}to{transform:scale(1.05);filter:brightness(1.2);box-shadow:0 0 38px #f4c85bcc}}
+.questionText{font:600 clamp(1.8rem,4vw,3.3rem)/1.22 "Cormorant Garamond",serif;color:#fff5dc;max-width:950px;margin:25px auto}.answerText{font-size:1.2rem;color:#a5edc9;font-weight:800;margin:20px auto}.teamPick{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.teamPick button{min-width:145px}.statusLine{text-align:center;color:#aab8cf;font-size:.8rem;min-height:22px;margin-top:14px}
+.finalTeam{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #2c4160}.finalTeam strong{display:block}.finalTeam small{color:var(--muted)}
+.winnerPodium{display:flex;align-items:end;justify-content:center;gap:12px;min-height:300px;margin:35px auto 10px}.pod{width:29%;max-width:230px;text-align:center;color:#111a2b;padding:15px 8px 18px;border-radius:14px 14px 0 0;font-weight:900;box-shadow:0 0 35px #d8b15c15}.pod.first{height:220px;background:linear-gradient(145deg,#fff0b8,#c18b30)}.pod.second{height:170px;background:linear-gradient(145deg,#edf2f8,#8799b0)}.pod.third{height:130px;background:linear-gradient(145deg,#e8b88e,#895332)}.pod .medal{font-size:2rem}.pod b{display:block;font:700 2.2rem "Cormorant Garamond",serif;margin:5px}.pod .podName{font-size:.8rem;overflow-wrap:anywhere}
+.footer{text-align:center;color:#5e6d88;font-size:.67rem;letter-spacing:.2em;padding:35px 0}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.8}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.confettiPiece{position:absolute;top:-20px;width:7px;height:13px;animation:confettiFall 4.5s linear forwards}
+@keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(900deg);opacity:.2}}
+.modal{position:fixed;inset:0;background:#020713d9;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px;z-index:25}.modal.open{display:flex}.modalCard{width:min(600px,100%);background:linear-gradient(145deg,#14294a,#071329);border:1px solid #d8b15c77;border-radius:20px;padding:28px;box-shadow:0 25px 100px #000b;text-align:center;animation:screenIn .35s ease}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:40;background:linear-gradient(135deg,#f7df9f,#c18b30);color:#111a2b;border-radius:99px;padding:12px 20px;font-size:.8rem;font-weight:900;box-shadow:0 12px 35px #0008;white-space:nowrap}
+.hidden{display:none!important}
+@media(max-width:720px){.topbar{height:68px}.topRight{display:none}.stepbar{overflow:auto;justify-content:flex-start;padding-bottom:8px}.stepLine{width:20px;flex:0 0 20px}.step{font-size:.6rem}.grid2,.grid3{grid-template-columns:1fr}.board{grid-template-columns:repeat(var(--cols,3),minmax(120px,1fr))}.finalTeam{grid-template-columns:1fr 100px}.actions .right{margin-left:0}.panelHead{align-items:flex-start;flex-direction:column}}
+ 
+/* Adaptive, single-screen game layout */
+html,body{height:100%;overflow:hidden}
+main{height:calc(100dvh - 118px);margin:14px auto 0;overflow:hidden}
+.screen.active{height:100%;overflow:hidden}
+#gameScreen{display:none;grid-template-rows:auto auto 1fr;gap:8px}
+#gameScreen.active{display:grid}
+body:has(#gameScreen.active) #stepbar,body:has(#questionScreen.active) #stepbar,body:has(#resultsScreen.active) #stepbar{display:none}
+body:has(#gameScreen.active) .footer,body:has(#questionScreen.active) .footer{display:none}
+.screen.active:not(#gameScreen):not(#questionScreen){overflow-y:auto}
+#resultsScreen.active{overflow-y:auto!important;padding-bottom:24px}
+body:has(#gameScreen.active) main,body:has(#questionScreen.active) main{height:calc(100dvh - 78px);min-height:0;margin-top:8px;overflow:hidden}
+#gameScreen .eyebrow{margin:0;font-size:.58rem}
+#gameScreen h1{font-size:clamp(1.7rem,3.2vw,2.7rem);margin:0}
+#gameScreen .subtitle{font-size:.72rem;margin:0 auto 2px;line-height:1.2}
+.turnBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border:1px solid #d8b15c44;border-radius:13px;background:#0b1a35}
+.turnNow{display:flex;align-items:center;gap:12px}.turnNow small,.turnNext small{font-size:.58rem;letter-spacing:.14em;color:#9eacc5}.turnNow strong{font:700 clamp(1.1rem,2.2vw,1.7rem) "Cormorant Garamond",serif;color:var(--gold2)}#turnPulse{color:var(--gold);animation:turnGlow 1s infinite alternate}
+.turnNext{display:flex;align-items:center;gap:9px;color:#aab8cf;font-size:.72rem}
+@keyframes turnGlow{to{transform:scale(1.5);text-shadow:0 0 14px var(--gold)}}
+#gameScreen .scoreboard{margin:0;gap:6px;align-content:start}
+#gameScreen .scoreCard{padding:5px 8px;border-radius:9px}
+#gameScreen .scoreCard b{font-size:1.25rem}
+#gameScreen .scoreCard small{font-size:.58rem}
+#gameScreen>.panel{min-height:0;padding:12px 14px;display:flex;flex-direction:column}
+#gameScreen .panelHead{margin-bottom:8px}#gameScreen .panelHead h2{font-size:1.35rem;margin:0}#gameScreen .panelHead p{display:none}
+#gameScreen .boardWrap{overflow:visible;min-height:0;flex:1}
+#gameScreen .board{height:100%;min-width:0;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));grid-template-rows:repeat(var(--rows,6),minmax(0,1fr));gap:6px}
+#gameScreen .catHead{min-height:0;font-size:clamp(.65rem,1.1vw,.9rem);padding:4px}
+#gameScreen .tile{min-height:0;font-size:clamp(1.1rem,2vw,1.6rem)}
+#gameScreen .actions{margin-top:7px}
+#questionScreen.active{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+.questionTop{text-align:center}.questionTop .eyebrow{margin:0 0 3px}
+#questionScreen .questionPanel{min-height:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,3vh,32px) clamp(14px,4vw,55px)}
+#questionScreen .questionText{font-size:clamp(1.7rem,4.2vw,4rem);line-height:1.1;margin:10px auto;max-width:1100px}
+.hostDock{padding:10px 14px!important}
+.hostTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.hostTop small{display:block;color:var(--muted);font-size:.55rem;letter-spacing:.14em}.hostTop strong{color:var(--gold2);font-size:.85rem}
+.hostStatus{color:#b5c3d8;font-size:.72rem;text-align:right}
+.hostDock .teamPick{justify-content:flex-start;gap:6px}.hostDock .teamPick button{min-width:0;padding:8px 12px;font-size:.75rem}
+.hostActions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-top:8px}
+.hostActions button{padding:8px 12px;font-size:.72rem}
+.doubleReveal{animation:doubleReveal 1.2s cubic-bezier(.16,.8,.25,1) both}
+@keyframes doubleReveal{0%{opacity:0;transform:scale(.25) rotate(-12deg);filter:blur(8px)}55%{opacity:1;transform:scale(1.18) rotate(3deg);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+.winnerPodium .pod{transform-origin:bottom;animation:podRise .9s cubic-bezier(.16,.8,.25,1) both}
+.winnerPodium .pod:nth-child(2){animation-delay:.2s}.winnerPodium .pod:nth-child(3){animation-delay:.4s}
+@keyframes podRise{from{transform:scaleY(.05);opacity:.2}to{transform:scaleY(1);opacity:1}}
+#teamStats{margin:14px auto;max-width:850px}
+.statsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.statsCard{padding:10px;border:1px solid #344765;border-radius:11px;background:#07142a;text-align:left}.statsCard b{display:block;color:var(--gold2);margin-bottom:5px}.statsCard span{display:block;color:#aebbd0;font-size:.7rem;line-height:1.6}
+@media(max-height:700px){main{height:calc(100dvh - 96px)}.topbar{height:58px}.footer{display:none}#gameScreen .scoreCard{padding:3px 6px}.questionText{margin:6px auto!important}}
+@media(max-width:720px){main{width:96vw;height:calc(100dvh - 75px);margin-top:8px}.topbar{height:58px}.logoMark{width:32px;height:32px}.logoText{font-size:1.1rem}.topRight{display:none}#gameScreen .board{gap:4px}.catHead{overflow-wrap:anywhere}.turnNext{max-width:42%;text-align:right}.hostActions{justify-content:center}.hostActions button{padding:7px 9px}.hostDock .teamPick{justify-content:center}}
+ 
+/* v5 layout reset: normal document scrolling for setup/results; contained viewport only during play */
+#setupScreen.active,#teamsScreen.active,#readyScreen.active,#resultsScreen.active{height:auto!important;min-height:0!important;overflow:visible!important}
+#gameScreen.active,#questionScreen.active{height:calc(100dvh - 82px)!important;min-height:0!important;overflow:hidden!important}
+#gameScreen.active{grid-template-rows:auto auto minmax(0,1fr)!important}
+#gameScreen .boardWrap{overflow:hidden!important}
+#gameScreen .board{min-width:0!important;width:100%;height:100%;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));grid-template-rows:repeat(var(--rows,6),minmax(0,1fr))}
+#gameScreen .tile,#gameScreen .catHead{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#gameScreen .catHead{font-size:clamp(.58rem,1vw,.88rem);line-height:1.1}
+#gameScreen .tile{font-size:clamp(.9rem,1.8vw,1.5rem)}
+@media(max-width:900px){#gameScreen.active{height:auto!important;min-height:calc(100dvh - 80px)!important;overflow:visible!important}#gameScreen .boardWrap{overflow:visible!important}#gameScreen .board{height:auto;grid-template-rows:none;grid-auto-rows:minmax(58px,1fr)}#gameScreen .catHead{min-height:58px}#gameScreen .tile{min-height:58px}#questionScreen.active{height:auto!important;min-height:calc(100dvh - 80px)!important;overflow:visible!important;grid-template-rows:auto auto auto!important}main{height:auto!important;overflow:visible!important}}
+@media(max-width:560px){#gameScreen .board{grid-template-columns:repeat(var(--cols,5),minmax(52px,1fr));overflow-x:auto}#gameScreen .boardWrap{overflow-x:auto!important}#gameScreen .scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}#gameScreen .turnBar{flex-wrap:wrap}}
+
+/* v6 — viewport-safe responsive layout */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body { min-height: 100vh !important; }
+.topbar { position: sticky; top: 0; }
+main {
+  width: min(1180px, calc(100% - 32px)) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: clamp(12px, 2vh, 24px) auto 40px !important;
+  overflow: visible !important;
+}
+.screen.active {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+#setupScreen.active, #teamsScreen.active, #readyScreen.active, #resultsScreen.active {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+#setupScreen .panel, #teamsScreen .panel, #readyScreen .panel {
+  overflow: visible !important;
+}
+#setupScreen .subtitle { margin-bottom: clamp(14px, 2.5vh, 28px); }
+#setupScreen h1 { font-size: clamp(2.1rem, 5vw, 4.7rem); }
+#setupScreen .panel { padding: clamp(14px, 2.2vw, 28px); }
+#setupScreen .divider { margin: clamp(12px, 2vh, 22px) 0; }
+#setupScreen .actions { row-gap: 8px; }
+#stepbar { max-width: 100%; overflow-x: auto; padding: 0 8px 6px; }
+#stepbar .step { flex: 0 0 auto; }
+#gameScreen.active, #questionScreen.active {
+  display: grid !important;
+  width: 100%;
+  height: calc(100dvh - 92px) !important;
+  min-height: 420px !important;
+  max-height: none !important;
+  overflow: hidden !important;
+}
+#gameScreen.active {
+  grid-template-rows: auto auto minmax(0, 1fr) !important;
+}
+#gameScreen > .panel { min-height: 0 !important; overflow: hidden !important; }
+#gameScreen .boardWrap { min-height: 0; overflow: auto !important; }
+#gameScreen .board {
+  min-width: 0 !important;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 6), minmax(48px, 1fr));
+}
+#gameScreen .catHead { min-width: 0; overflow-wrap: anywhere; }
+#gameScreen .tile { min-width: 0; }
+#questionScreen.active {
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+}
+#questionScreen .questionPanel { min-height: 0; overflow: auto; }
+#questionScreen .hostDock { flex-shrink: 0; }
+@media (max-width: 900px) {
+  #gameScreen.active, #questionScreen.active {
+    height: auto !important;
+    min-height: calc(100dvh - 80px) !important;
+    overflow: visible !important;
+  }
+  #gameScreen.active { display: block !important; }
+  #gameScreen > .panel { min-height: auto !important; overflow: visible !important; }
+  #gameScreen .boardWrap { overflow-x: auto !important; overflow-y: visible !important; }
+  #gameScreen .board {
+    height: auto !important;
+    min-width: max(100%, calc(var(--cols, 5) * 112px));
+    grid-template-rows: none !important;
+    grid-auto-rows: minmax(58px, auto);
+  }
+  #gameScreen .catHead { min-height: 58px; }
+  #gameScreen .tile { min-height: 58px; }
+  #questionScreen.active { display: grid !important; }
+}
+@media (max-width: 600px) {
+  main { width: calc(100% - 20px) !important; }
+  .topbar { padding: 0 12px; }
+  #setupScreen .grid2, #setupScreen .grid3 { grid-template-columns: 1fr; }
+  #setupScreen .actions { justify-content: center; }
+  #setupScreen .actions button { width: 100%; }
+  #gameScreen .scoreboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #gameScreen .turnBar { flex-wrap: wrap; }
+  #questionScreen.active { grid-template-rows: auto auto auto !important; }
+  #questionScreen .questionPanel { min-height: 220px; }
+  .hostActions { justify-content: center; }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  #setupScreen h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); margin-bottom: 10px; }
+  #setupScreen .subtitle { margin-bottom: 12px; }
+  #setupScreen .panel { padding: 16px 22px; }
+  #setupScreen .divider { margin: 10px 0; }
+  #setupScreen label { margin-top: 8px; }
+}
+
+/* v7 — true fluid viewport layout for the live game board */
+body:has(#gameScreen.active), body:has(#questionScreen.active) {
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+body:has(#gameScreen.active) main,
+body:has(#questionScreen.active) main {
+  width: min(1320px, calc(100vw - 28px)) !important;
+  height: calc(100dvh - 76px) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 8px auto 0 !important;
+  overflow: hidden !important;
+}
+#gameScreen.active {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-rows: 12px auto auto auto auto minmax(0, 1fr) !important;
+  gap: clamp(4px, .7vh, 8px) !important;
+}
+#gameScreen > .eyebrow { margin: 0 !important; line-height: 12px; }
+#gameScreen > h1 {
+  font-size: clamp(1.55rem, 3.2vw, 2.8rem) !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+#gameScreen > .subtitle {
+  font-size: clamp(.62rem, .85vw, .78rem) !important;
+  line-height: 1.2 !important;
+  margin: 0 auto !important;
+  max-width: 90%;
+}
+#gameScreen .turnBar {
+  min-height: 42px;
+  padding: 5px 12px !important;
+  margin: 0 !important;
+}
+#gameScreen .scoreboard {
+  margin: 0 !important;
+  gap: 6px !important;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
+}
+#gameScreen .scoreCard { padding: 5px 8px !important; }
+#gameScreen .scoreCard b { font-size: clamp(1rem, 1.6vw, 1.35rem) !important; }
+#gameScreen > .panel {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: clamp(8px, 1.2vh, 14px) clamp(10px, 1.2vw, 16px) !important;
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+}
+#gameScreen > .panel .panelHead {
+  margin: 0 !important;
+  min-height: 28px;
+}
+#gameScreen > .panel .panelHead h2 { font-size: clamp(1rem, 1.5vw, 1.35rem) !important; }
+#gameScreen .boardWrap {
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#gameScreen .board {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(var(--rows, 6), minmax(0, 1fr)) !important;
+  gap: clamp(4px, .55vw, 8px) !important;
+}
+#gameScreen .catHead {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 4px !important;
+  font-size: clamp(.58rem, .9vw, .9rem) !important;
+  line-height: 1.12 !important;
+  overflow-wrap: anywhere;
+}
+#gameScreen .tile {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 2px !important;
+  font-size: clamp(.95rem, 1.65vw, 1.55rem) !important;
+}
+#gameScreen > .panel .actions {
+  margin: 0 !important;
+  min-height: 34px;
+}
+#gameScreen > .panel .actions button { padding: 7px 12px !important; }
+#questionScreen.active {
+  height: 100% !important;
+  min-height: 0 !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+}
+@media (max-height: 760px) {
+  #gameScreen.active { grid-template-rows: 10px auto auto auto auto minmax(0, 1fr) !important; gap: 3px !important; }
+  #gameScreen > h1 { font-size: clamp(1.35rem, 2.6vw, 2.1rem) !important; }
+  #gameScreen .turnBar { min-height: 34px; }
+  #gameScreen .scoreCard { padding: 3px 6px !important; }
+  #gameScreen .scoreCard small { font-size: .55rem !important; }
+}
+@media (max-width: 760px) {
+  body:has(#gameScreen.active) main { width: calc(100vw - 16px) !important; }
+  #gameScreen .board { grid-template-columns: repeat(var(--cols, 5), minmax(84px, 1fr)) !important; }
+  #gameScreen .boardWrap { overflow-x: auto !important; overflow-y: hidden !important; }
+  #gameScreen > .panel { grid-template-rows: auto minmax(0, 1fr) auto !important; }
+}
+@media (max-width: 520px) {
+  #gameScreen.active { grid-template-rows: 10px auto auto auto minmax(0,1fr) !important; }
+  #gameScreen > .subtitle { display: none; }
+  #gameScreen .scoreboard { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #gameScreen .turnBar { flex-wrap: wrap; }
+  #gameScreen > .panel .actions { justify-content: center; }
+}
+
+/* Midnight Royale v8 — clearer game-show hierarchy */
+:root{
+ --surface-raised:#142b4c;
+ --surface-board:#07152b;
+ --surface-card:#102746;
+ --gold-bright:#ffe8a6;
+ --gold-glow:rgba(235,190,92,.28);
+}
+#gameScreen > .eyebrow{color:#d8b15c;font-weight:900;letter-spacing:.28em}
+#gameScreen > h1{text-shadow:0 0 28px rgba(248,222,158,.18)}
+/* Turn ownership is the primary status, not a subtle caption */
+#gameScreen .turnBar{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.4fr) minmax(180px,.6fr);
+ align-items:center;
+ min-height:64px!important;
+ padding:8px 18px!important;
+ border:1px solid #e6c777!important;
+ border-left:5px solid #f4d98e!important;
+ border-radius:15px!important;
+ background:linear-gradient(105deg,#1c3b62 0%,#102746 58%,#0b1b34 100%)!important;
+ box-shadow:0 8px 26px #0005,inset 0 1px #fff2,0 0 22px #d8b15c18!important;
+ position:relative;overflow:hidden;
+}
+#gameScreen .turnBar:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 10%,#fff2 45%,transparent 70%);
+ transform:translateX(-110%);animation:turnSweep 5s ease-in-out infinite;
+}
+@keyframes turnSweep{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+#gameScreen .turnNow{gap:14px;position:relative;z-index:1}
+#gameScreen .turnNow small{
+ color:#f1d58d;font-size:.67rem;font-weight:900;letter-spacing:.2em;
+ border:1px solid #e6c77777;border-radius:99px;padding:7px 10px;background:#07152b88;
+}
+#gameScreen .turnNow strong{
+ color:#fff0c4!important;font-size:clamp(1.45rem,2.4vw,2.15rem)!important;
+ font-weight:800;text-shadow:0 2px 18px #f4d98e44;
+}
+#gameScreen #turnPulse{font-size:1.35rem;animation:turnSpark 1.25s ease-in-out infinite alternate}
+@keyframes turnSpark{to{transform:rotate(18deg) scale(1.35);filter:drop-shadow(0 0 9px #ffe5a0)}}
+#gameScreen .turnNext{
+ justify-content:flex-end;border-left:1px solid #d8b15c55;padding-left:16px;
+ min-height:38px;position:relative;z-index:1;
+}
+#gameScreen .turnNext small{color:#aebdd2;font-weight:800;letter-spacing:.15em}
+#gameScreen #turnQueue{color:#d8e2f1;font-weight:700}
+/* Score cards read as a separate scoreboard strip */
+#gameScreen .scoreboard{gap:9px!important;margin:0!important}
+#gameScreen .scoreCard{
+ border:1px solid #59708e!important;border-top:2px solid #d8b15c!important;
+ border-radius:12px!important;
+ background:linear-gradient(145deg,#132b4b,#091a32)!important;
+ box-shadow:0 5px 16px #0003,inset 0 1px #fff1!important;
+ padding:8px 10px!important;
+}
+#gameScreen .scoreCard small:first-child{color:#d5dfef;font-size:.68rem;font-weight:800;letter-spacing:.04em}
+#gameScreen .scoreCard b{color:#ffe8a6!important;font-size:1.5rem!important;text-shadow:0 0 12px #d8b15c33}
+#gameScreen > .panel{
+ background:linear-gradient(145deg,#102542,#061329)!important;
+ border:1px solid #657b98!important;
+ border-radius:18px!important;
+ box-shadow:0 14px 36px #0006,inset 0 1px #ffffff12!important;
+ padding:clamp(9px,1.2vh,15px)!important;
+}
+#gameScreen > .panel .panelHead{
+ border-bottom:1px solid #526985!important;
+ padding:0 2px 8px!important;
+}
+#gameScreen > .panel .panelHead h2{color:#ffe8a6!important;font-size:1.35rem!important}
+#gameScreen > .panel .panelHead .chip{
+ background:#1b3658!important;border:1px solid #d8b15c88!important;
+ color:#ffe8a6!important;font-size:.72rem!important;
+}
+/* Category columns instead of a flat spreadsheet-like grid */
+#gameScreen .board{
+ display:grid!important;
+ grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ align-items:stretch;
+ gap:clamp(7px,.8vw,12px)!important;
+}
+#gameScreen .categoryColumn{
+ min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);
+ gap:8px;padding:8px;border-radius:13px;
+ background:linear-gradient(180deg,#0b1b33,#07152a);
+ border:1px solid #3e5675;
+ box-shadow:inset 0 1px #ffffff0d,0 5px 14px #0003;
+ animation:columnEnter .45s ease both;
+ animation-delay:calc(var(--column-index)*55ms);
+}
+@keyframes columnEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#gameScreen .catHead{
+ min-height:48px!important;height:auto!important;
+ display:flex!important;align-items:center;justify-content:center;gap:7px;
+ border:1px solid #d8b15c88!important;border-radius:9px!important;
+ background:linear-gradient(135deg,#294b70,#173354)!important;
+ color:#fff0c4!important;
+ font:800 clamp(.65rem,.95vw,.9rem) Manrope,Arial,sans-serif!important;
+ letter-spacing:.015em!important;text-align:center;
+ box-shadow:inset 0 1px #ffffff20,0 3px 9px #0003;
+}
+#gameScreen .catIndex{color:#e2bf70;font-size:.62rem;opacity:.9}
+#gameScreen .categoryTiles{
+ min-height:0;display:grid;grid-template-rows:repeat(var(--rows,5),minmax(0,1fr));gap:7px;
+}
+#gameScreen .tile{
+ position:relative;min-width:0!important;min-height:0!important;height:100%!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ border:1px solid #52749b!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#1a3e68,#102b4d)!important;
+ color:#ffe29a!important;
+ box-shadow:inset 0 1px #ffffff20,0 4px 10px #0004!important;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease!important;
+}
+#gameScreen .tile strong{font:800 clamp(1rem,1.6vw,1.55rem) "Cormorant Garamond",serif}
+#gameScreen .tile small{font-size:.48rem;letter-spacing:.16em;color:#c5d3e6;opacity:.8}
+#gameScreen .tile:not(:disabled):hover{
+ transform:translateY(-3px) scale(1.015)!important;
+ border-color:#ffe8a6!important;
+ background:linear-gradient(145deg,#315b87,#173b63)!important;
+ box-shadow:0 0 0 2px #e6c77733,0 10px 24px #0006,0 0 18px #d8b15c33!important;
+}
+#gameScreen .tile:focus-visible,#questionScreen button:focus-visible{
+ outline:3px solid #fff0bf!important;outline-offset:3px;
+}
+#gameScreen .tile.used{
+ background:linear-gradient(145deg,#101a2b,#0a1423)!important;
+ color:#71819a!important;border:1px solid #34445b!important;
+ text-decoration:none!important;opacity:.62;
+}
+#gameScreen .tile.used:after{
+ content:"";position:absolute;left:12%;right:12%;top:50%;height:2px;
+ background:#8e9bb0;transform:rotate(-12deg);opacity:.8;
+}
+#gameScreen .usedMark{font-size:1.25rem;color:#91a1b7}
+/* Host flow: answer is prominent, then a single explicit next action */
+#questionScreen .questionPanel{
+ background:radial-gradient(ellipse at 50% 0%,#1b3a5e,#0a1a31 72%)!important;
+ border:1px solid #9a7b42!important;
+ box-shadow:0 18px 45px #0007,inset 0 1px #fff1!important;
+}
+#questionScreen .questionText{max-width:1000px;text-shadow:0 4px 26px #0008}
+#questionScreen .answerText{
+ display:flex;flex-direction:column;align-items:center;gap:7px;
+ padding:15px 20px;margin:12px auto 0;max-width:780px;width:100%;
+ border:1px solid #65c69d!important;border-radius:13px;
+ background:linear-gradient(135deg,#123f37,#0c2b2b)!important;
+ color:#e4ffef!important;box-shadow:0 0 25px #4bc69a20;
+ animation:answerReveal .35s ease both;
+}
+#questionScreen .answerText.hidden{display:none!important}
+.answerLabel{font-size:.62rem;letter-spacing:.2em;font-weight:900;color:#9be0bd}
+#questionScreen .answerText strong{font:700 clamp(1.2rem,2.2vw,1.8rem) "Cormorant Garamond",serif;color:#f0fff6}
+@keyframes answerReveal{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#questionScreen .hostDock{
+ background:linear-gradient(145deg,#132b49,#08172d)!important;
+ border:1px solid #6b819d!important;box-shadow:0 12px 30px #0006!important;
+}
+#questionScreen .hostTop{border-bottom:1px solid #405977;padding-bottom:7px}
+#questionScreen .hostTop strong{font-size:.9rem}
+#questionScreen .hostStatus{color:#f3d994;font-weight:700}
+#questionScreen .hostDock .teamPick button{border-radius:999px!important}
+#questionScreen .hostDock .teamPick button.primary{box-shadow:0 0 0 2px #ffe7a0aa,0 0 18px #d8b15c33!important}
+.resolvedTeam{
+ padding:10px 16px;border:1px solid #69c99f;border-radius:10px;
+ background:#123e34;color:#dffff0;font-weight:900;animation:answerReveal .3s ease both;
+}
+.resolvedTeam.missed{border-color:#d58a8e;background:#46252e;color:#ffe9eb}
+#questionScreen .hostActions{justify-content:space-between}
+#questionScreen .continueBtn{
+ margin-left:auto;min-width:min(330px,100%);font-weight:900;
+ opacity:.55;transform:translateY(5px);transition:all .2s ease;
+}
+#questionScreen .continueBtn.continueReady{
+ opacity:1;transform:none;box-shadow:0 0 0 2px #ffe7a077,0 0 24px #d8b15c44;
+ animation:continuePulse 1.5s ease-in-out infinite alternate;
+}
+@keyframes continuePulse{to{box-shadow:0 0 0 3px #ffe7a099,0 0 30px #d8b15c66}}
+@media(max-width:900px){
+ #gameScreen .board{grid-template-columns:repeat(var(--cols,5),minmax(115px,1fr))!important;grid-template-rows:minmax(0,1fr)!important}
+ #gameScreen .boardWrap{overflow-x:auto!important}
+ #gameScreen .categoryColumn{min-height:390px}
+}
+@media(max-width:560px){
+ #gameScreen .turnBar{grid-template-columns:1fr!important;gap:6px}
+ #gameScreen .turnNext{justify-content:flex-start;border-left:0;border-top:1px solid #d8b15c55;padding:5px 0 0}
+ #questionScreen .hostActions{justify-content:center}
+ #questionScreen .continueBtn{margin:8px 0 0;width:100%}
+}
+
+/* v9 — make category headers unmistakably different from point tiles */
+#gameScreen .categoryColumn{
+  background:linear-gradient(180deg,#0b1930 0%,#071326 100%)!important;
+  border:1px solid #536984!important;
+  border-radius:15px!important;
+  padding:9px!important;
+  gap:10px!important;
+  box-shadow:0 8px 20px #0005,inset 0 1px #ffffff12!important;
+}
+#gameScreen .catHead{
+  position:relative!important;
+  min-height:clamp(58px,8vh,82px)!important;
+  height:auto!important;
+  padding:10px 8px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  border:1px solid #f1d58e!important;
+  border-bottom:3px solid #b78a3e!important;
+  border-radius:11px!important;
+  background:linear-gradient(145deg,#f1d99a 0%,#d4ad61 48%,#b9873d 100%)!important;
+  color:#14233b!important;
+  box-shadow:0 5px 14px #0005,inset 0 1px #fff9!important;
+  text-shadow:none!important;
+  line-height:1.12!important;
+  text-align:center!important;
+}
+#gameScreen .catHead:before{
+  content:"КАТЕГОРИЯ";
+  display:block;
+  color:#594321;
+  font:900 .52rem Manrope,Arial,sans-serif;
+  letter-spacing:.2em;
+  opacity:.88;
+}
+#gameScreen .catHead .catIndex{
+  display:none!important;
+}
+#gameScreen .catHead strong{
+  display:block;
+  color:#14233b!important;
+  font:900 clamp(.72rem,1vw,1rem) Manrope,Arial,sans-serif!important;
+  letter-spacing:.01em!important;
+  line-height:1.15!important;
+}
+#gameScreen .categoryTiles{
+  gap:9px!important;
+  padding:1px!important;
+}
+#gameScreen .categoryTiles .tile{
+  border:1px solid #456b96!important;
+  border-left:3px solid #7295bb!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#1c426e 0%,#123052 100%)!important;
+  color:#ffe7a0!important;
+  box-shadow:inset 0 1px #ffffff1c,0 3px 8px #0005!important;
+}
+#gameScreen .categoryTiles .tile strong{
+  color:#ffe7a0!important;
+  font-size:clamp(1.05rem,1.7vw,1.65rem)!important;
+}
+#gameScreen .categoryTiles .tile small{
+  color:#d5e0ee!important;
+  font-size:.48rem!important;
+  letter-spacing:.18em!important;
+}
+#gameScreen .categoryTiles .tile:not(:disabled):hover{
+  border-color:#ffe8a6!important;
+  border-left-color:#ffe8a6!important;
+  background:linear-gradient(145deg,#315f8e,#1a416b)!important;
+}
+#gameScreen .categoryTiles .tile.used{
+  border-color:#35475e!important;
+  border-left-color:#66758a!important;
+  background:linear-gradient(145deg,#111e31,#0b1728)!important;
+}
+@media(max-width:900px){
+  #gameScreen .catHead{min-height:64px!important}
+}
+
+/* v10 — team creation, title lockup and sound control */
+.topbar .logoText{max-width:min(58vw,560px);font-size:clamp(.95rem,1.8vw,1.42rem)!important;letter-spacing:.075em!important;white-space:nowrap}
+.topbar .logoText small{letter-spacing:.18em!important}
+.topRight{display:flex;align-items:center;gap:14px;font-size:clamp(.58rem,.8vw,.74rem)!important;letter-spacing:.13em}
+.topRight b{color:#f4d98e;font-size:1.15em}
+.soundToggle{border:1px solid #d8b15c88!important;border-radius:999px!important;background:#102442!important;color:#f4d98e!important;padding:7px 11px!important;font-size:.62rem!important;font-weight:900!important;letter-spacing:.1em;cursor:pointer;transition:all .2s ease}
+.soundToggle:hover{background:#1b3b61!important;box-shadow:0 0 16px #d8b15c33}
+#teamsScreen.active{max-width:1120px;margin:0 auto}
+#teamsScreen > h1{font-size:clamp(2.4rem,5vw,4.2rem)!important;margin:4px 0 8px!important}
+#teamsScreen > .subtitle{max-width:680px;margin-bottom:clamp(14px,2.4vh,26px)!important}
+#teamsScreen > .panel{padding:clamp(16px,2.4vw,30px)!important;border:1px solid #667e9d!important;background:linear-gradient(145deg,#102746,#09172d)!important;box-shadow:0 16px 42px #0006,inset 0 1px #fff1!important}
+.teamBuilder{display:flex;flex-direction:column;gap:22px}
+.teamFormGrid{display:grid;grid-template-columns:1fr 1.35fr auto;align-items:end;gap:12px;padding:18px;border:1px solid #526b8b;border-radius:15px;background:linear-gradient(135deg,#172f50,#0c1d36);box-shadow:inset 0 1px #fff1}
+.teamField{display:flex;flex-direction:column;gap:8px;min-width:0}
+.teamField>span,.membersLabel{color:#d7bd80;font-size:.61rem;font-weight:900;letter-spacing:.16em}
+.teamField input{width:100%;min-width:0;border:1px solid #607a9c!important;background:#07162b!important;border-radius:10px!important;padding:13px 14px!important;color:#fff4d5!important}
+.teamField input:focus{border-color:#f0d48d!important;box-shadow:0 0 0 3px #d8b15c25!important}
+.addTeamBtn{height:45px;white-space:nowrap;padding:0 18px!important}
+.teamListHead{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid #435b7a;padding-bottom:10px}
+.teamListHead .eyebrow{margin:0;color:#d8b15c;font-size:.58rem}
+.teamListHead h3{margin:3px 0 0;color:#f6e2ae;font:700 1.55rem "Cormorant Garamond",serif}
+.teamGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.teamCard{min-width:0;padding:15px;border:1px solid #536c8b;border-left:4px solid var(--team-accent);border-radius:14px;background:linear-gradient(145deg,#142c4b,#0a1a31);box-shadow:0 7px 20px #0004,inset 0 1px #fff1;animation:teamCardIn .35s ease both;transition:transform .2s ease,border-color .2s ease}
+.teamCard:hover{transform:translateY(-2px);border-color:#d8b15c}
+@keyframes teamCardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.teamCardTop{display:flex;align-items:center;gap:12px}
+.teamAvatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--team-accent) 20%,#0a1a31);border:1px solid var(--team-accent);color:var(--team-accent);font-weight:900}
+.teamCardTitle{min-width:0;flex:1}
+.teamCardTitle small{color:#9eafc5;font-size:.55rem;letter-spacing:.18em;font-weight:900}
+.teamCardTitle h3{margin:2px 0 0;color:#fff0c4;font:700 1.35rem "Cormorant Garamond",serif;overflow-wrap:anywhere}
+.removeTeam{width:30px;height:30px;border:1px solid #875b65;border-radius:50%;background:#3a202d;color:#ffdce1;font-size:1.2rem;cursor:pointer}
+.teamMembers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding-top:11px;border-top:1px solid #405675}
+.membersLabel{width:100%;font-size:.53rem;color:#91a5bf}
+.memberChip{padding:5px 9px;border-radius:999px;border:1px solid #536b88;background:#1a3454;color:#dce7f4;font-size:.68rem}
+.noMembers{color:#8395ad;font-size:.7rem;font-style:italic}
+.emptyTeams{grid-column:1/-1;display:grid;place-items:center;gap:8px;padding:35px;border:1px dashed #536b88;border-radius:14px;color:#c5d2e3;text-align:center}
+.emptyTeams>span{font-size:2rem;color:#e5c779}.emptyTeams small{color:#92a4bc}
+.teamFooter{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:15px;border-top:1px solid #405675}
+.launchBtn{padding:14px 22px!important;font-weight:900!important;letter-spacing:.04em}
+@media(max-width:760px){.topRight{gap:7px;font-size:.55rem!important}.topRight .soundToggle{padding:6px 8px!important}.teamFormGrid{grid-template-columns:1fr}.teamGrid{grid-template-columns:1fr}.teamFooter{align-items:stretch;flex-direction:column}.launchBtn{width:100%}}
+@media(max-width:520px){.topbar .logoText{white-space:normal;line-height:1.05}.topRight{display:none}}
+
+/* v11 — music first-to-answer round, score feedback and winner celebration */
+.turnSelectPanel{max-width:980px;margin:0 auto;padding:clamp(16px,2.4vw,30px)!important;border:1px solid #6b83a2!important;background:linear-gradient(145deg,#102746,#09172d)!important;box-shadow:0 18px 48px #0007,inset 0 1px #fff2!important}
+.musicStage{display:flex;align-items:center;gap:18px;padding:18px;border:1px solid #5b7190;border-radius:16px;background:radial-gradient(circle at 12% 50%,#d8b15c20,transparent 30%),linear-gradient(120deg,#172f50,#0a1a31)}
+.musicDisc{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:50%;border:2px solid #e6c878;background:repeating-radial-gradient(circle,#111b2d 0 5px,#263b58 6px 8px);color:#f5dc9b;font-size:2rem;box-shadow:0 0 24px #d8b15c30;animation:discSpin 7s linear infinite}
+@keyframes discSpin{to{transform:rotate(360deg)}}
+.musicCopy h2{margin:2px 0;color:#f5dfaa;font:700 1.8rem "Cormorant Garamond",serif}
+.musicCopy p{margin:0;color:#aabbd0;font-size:.84rem;line-height:1.5}
+.musicControls{display:grid;grid-template-columns:minmax(180px,.85fr) minmax(0,1.5fr);gap:14px;margin:17px 0}
+.musicUpload{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;min-height:120px;padding:15px;border:1px dashed #d8b15c;border-radius:13px;background:#142b49;text-align:center;cursor:pointer;transition:.2s}
+.musicUpload:hover{background:#1b3a5e;box-shadow:0 0 20px #d8b15c20}
+.musicUpload input{display:none}
+.musicUpload>span{font-size:1.5rem;color:#f1d58d}
+.musicUpload b{color:#f4e3b7;font-size:.82rem;overflow-wrap:anywhere}
+.musicUpload small{color:#8fa4bf;font-size:.6rem;letter-spacing:.1em}
+.clipSettings{display:grid;grid-template-columns:.75fr 1.25fr;gap:12px;padding:15px;border:1px solid #455e7e;border-radius:13px;background:#0b1c34}
+.clipSetting{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.clipSetting>label{color:#d8bd7d;font-size:.58rem;letter-spacing:.13em;font-weight:900}
+.clipSetting input{width:100%;padding:11px;border:1px solid #536d8c;border-radius:9px;background:#061326;color:#f7e9c4}
+.durationChoices{display:flex;gap:6px}
+.durationBtn{flex:1;padding:10px 6px;border:1px solid #536d8c;border-radius:9px;background:#132a48;color:#d9e3f0;font-weight:800;cursor:pointer;transition:.18s}
+.durationBtn.active{border-color:#f0d48d;background:linear-gradient(145deg,#e9cf8b,#b88943);color:#15243b;box-shadow:0 0 15px #d8b15c30}
+.musicActions{grid-column:1/-1;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.musicActions .primary,.musicActions .outline{padding:11px 16px!important}
+.clipStatus{color:#9eafc5;font-size:.72rem;margin-left:auto}
+.firstTeamArea{margin-top:20px;padding-top:18px;border-top:1px solid #526985}
+.firstTeamArea .hint{margin:7px 0 13px}
+.firstTeamChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.firstTeamChoice{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid #4e6786;border-radius:12px;background:linear-gradient(140deg,#172f50,#0c1d35);color:#e9f0fa;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.firstTeamChoice:hover{transform:translateY(-2px);border-color:#cba85f}
+.firstTeamChoice.selected{border:2px solid #f1d58e;background:linear-gradient(140deg,#3b3450,#173452);box-shadow:0 0 0 3px #d8b15c20,0 8px 20px #0004}
+.firstChoiceNo{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#09172a;border:1px solid #647c9b;color:#e5c779;font-size:.7rem;font-weight:900}
+.firstTeamChoice>span:nth-child(2){min-width:0;flex:1}
+.firstTeamChoice b{display:block;color:#f6e5bb;font:700 1.1rem "Cormorant Garamond",serif;overflow-wrap:anywhere}
+.firstTeamChoice small{display:block;color:#91a5bf;font-size:.62rem;margin-top:3px;overflow-wrap:anywhere}
+.firstChoiceCheck{color:#e8ce8b;font-size:1.1rem}
+.startOrderFooter{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:16px;padding:14px;border:1px solid #536b88;border-radius:12px;background:#08182d}
+.startOrderFooter>div{min-width:0}
+.startOrderFooter small{display:block;color:#d6bb7c;font-size:.55rem;letter-spacing:.16em;font-weight:900}
+.startOrderFooter strong{display:block;margin-top:5px;color:#e8eef8;font-size:.8rem;overflow-wrap:anywhere}
+.startOrderFooter button:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
+.scoreCard.scoreGain{position:relative;overflow:hidden;border-color:#f4d98e!important;box-shadow:0 0 0 2px #d8b15c2b,0 0 28px #d8b15c35!important;animation:scoreCardPop .7s cubic-bezier(.16,.8,.25,1)}
+@keyframes scoreCardPop{0%{transform:scale(.96)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
+.scoreNumberGain{display:inline-block;animation:scoreCountPop .8s cubic-bezier(.16,.8,.25,1);text-shadow:0 0 18px #f8df9caa}
+@keyframes scoreCountPop{0%{transform:translateY(12px) scale(.8);opacity:.2}60%{transform:translateY(-3px) scale(1.12);opacity:1}100%{transform:none}}
+.scoreDelta{position:absolute;right:10px;top:8px;color:#ffe8a6;font-style:normal;font-size:.75rem;font-weight:900;animation:deltaFloat 1.2s ease-out both}
+@keyframes deltaFloat{0%{opacity:0;transform:translateY(9px)}20%{opacity:1}100%{opacity:0;transform:translateY(-17px)}}
+#winnerTitle.winnerReveal{animation:winnerTextReveal 1s cubic-bezier(.16,.8,.25,1) both;text-shadow:0 0 25px #e9c87570}
+@keyframes winnerTextReveal{0%{opacity:0;transform:translateY(14px) scale(.92);filter:blur(5px)}65%{opacity:1;transform:translateY(-2px) scale(1.04);filter:blur(0)}100%{transform:none}}
+.winnerPodium{perspective:900px}
+.winnerPodium .pod{position:relative;overflow:hidden;filter:drop-shadow(0 10px 16px #0005)}
+.winnerPodium .pod.first{animation:podRiseHero 1.25s cubic-bezier(.16,.8,.25,1) both;box-shadow:0 0 32px #f3d17c66,0 0 70px #d8b15c25}
+.winnerPodium .pod.second{animation:podRiseHero .95s .16s cubic-bezier(.16,.8,.25,1) both}
+.winnerPodium .pod.third{animation:podRiseHero .95s .32s cubic-bezier(.16,.8,.25,1) both}
+@keyframes podRiseHero{0%{opacity:0;transform:translateY(100px) rotateX(18deg) scale(.82)}65%{opacity:1;transform:translateY(-8px) rotateX(0) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+.winnerPodium .pod.first:after{content:"✦  ✧  ✦";position:absolute;top:10px;left:0;right:0;color:#fff9d8;letter-spacing:1em;font-size:.65rem;animation:podShine 2s ease-in-out infinite alternate}
+@keyframes podShine{from{opacity:.35;transform:translateY(0)}to{opacity:1;transform:translateY(5px)}}
+@media(max-width:760px){.musicControls{grid-template-columns:1fr}.clipSettings{grid-template-columns:1fr 1.4fr}.firstTeamChoices{grid-template-columns:1fr}.startOrderFooter{align-items:stretch;flex-direction:column}.startOrderFooter button{width:100%}}
+@media(max-width:520px){.musicStage{align-items:flex-start}.musicDisc{width:54px;height:54px;flex-basis:54px;font-size:1.5rem}.clipSettings{grid-template-columns:1fr}.clipStatus{width:100%;margin-left:0}}
+
+/* v12 — fixed project-local song asset */
+.fixedMusicAsset{cursor:default!important;justify-content:center}
+.fixedMusicAsset:hover{background:#142b49!important;box-shadow:none!important}
+.fixedMusicAsset em{font-size:.62rem;color:#d9bd7d;font-style:normal;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<header class="topbar">
+ <div class="logo"><div class="logoMark">✦</div><div class="logoText">Fr ❤️’s New Year’s Eve Quiz<small>NEW YEAR’S EVE · 2026 → 2027</small></div></div>
+ <div class="topRight">✧ 31 DECEMBER 2026 <b>→</b> HELLO 2027 ✧ <button class="soundToggle" id="soundToggle" onclick="toggleSound()">♫ SOUND ON</button></div>
+</header>
+<main>
+ <div class="stepbar" id="stepbar">
+  <div class="step active" data-step="1"><span class="num">01</span> Отбори</div><i class="stepLine"></i>
+  <div class="step" data-step="2"><span class="num">02</span> Стартов ред</div><i class="stepLine"></i>
+  <div class="step" data-step="3"><span class="num">03</span> Игра</div><i class="stepLine"></i>
+  <div class="step" data-step="4"><span class="num">04</span> Резултат</div>
+ </div>
+
+ <section id="teamsScreen" class="screen active">
+  <div class="eyebrow">CHAPTER I · MEET THE TEAMS</div><h1>Отборите</h1><p class="subtitle">Създай отборите и добави участниците във всеки от тях. После започваме шоуто.</p>
+  <div class="panel">
+   <div class="teamBuilder">
+    <div class="teamFormGrid">
+     <label class="teamField"><span>ИМЕ НА ОТБОРА</span><input id="teamInput" placeholder="Напр. The Lobsters" onkeydown="if(event.key==='Enter')addTeam()"></label>
+     <label class="teamField"><span>УЧАСТНИЦИ · РАЗДЕЛИ СЪС ЗАПЕТАЯ</span><input id="participantInput" placeholder="Рос, Рейчъл, Моника" onkeydown="if(event.key==='Enter')addTeam()"></label>
+     <button class="primary addTeamBtn" onclick="addTeam()">＋ Създай отбор</button>
+    </div>
+    <div class="teamListHead"><div><span class="eyebrow">YOUR LINEUP</span><h3>Състав на вечерта</h3></div><span class="chip" id="teamBadge">0 отбора</span></div>
+    <div id="teamList" class="teamGrid"></div>
+    <div class="teamFooter"><span class="hint">Минимум два отбора · Участниците се показват към всеки отбор.</span><button class="primary launchBtn" onclick="beginGame()">✦ КЪМ МУЗИКАЛНОТО ПРЕДИЗВИКАТЕЛСТВО ✦</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="turnSelectScreen" class="screen">
+  <div class="eyebrow">CHAPTER II · THE FIRST TO THE BUZZ</div>
+  <h1>Кой започва?</h1>
+  <p class="subtitle">Пусни музикалния откъс. Отборите се състезават на живо, а водещият избира кой е отговорил пръв.</p>
+  <div class="panel turnSelectPanel">
+   <div class="musicStage">
+    <div class="musicDisc">♫</div>
+    <div class="musicCopy"><span class="eyebrow">MUSIC CHALLENGE</span><h2>Познай песента</h2><p>Песента се зарежда автоматично от music.mp4 в директорията на проекта. Пускай откъса отново колкото пъти е необходимо.</p></div>
+   </div>
+   <div class="musicControls">
+    <div class="musicUpload fixedMusicAsset"><span>♫</span><b>ТВОЯТА ПЕСЕН</b><small>Фиксиран файл · music.mp4</small><em>Постави music.mp4 до index.html</em></div>
+    <div class="clipSettings">
+     <div class="clipSetting"><label for="clipStart">НАЧАЛО НА ОТКЪСА · СЕКУНДИ</label><input id="clipStart" type="number" min="0" value="0" step="1"></div>
+     <div class="clipSetting"><label>ПРОДЪЛЖИТЕЛНОСТ</label><div class="durationChoices"><button class="durationBtn active" data-seconds="5" onclick="setClipDuration(5)">5 сек</button><button class="durationBtn" data-seconds="10" onclick="setClipDuration(10)">10 сек</button><button class="durationBtn" data-seconds="15" onclick="setClipDuration(15)">15 сек</button></div></div>
+    </div>
+    <div class="musicActions"><button class="primary" id="playClipBtn" onclick="playClip()">▶ Пусни откъса</button><button class="outline" onclick="stopClip()">■ Стоп</button><span class="clipStatus" id="clipStatus">Готов за възпроизвеждане</span></div>
+    <audio id="musicAudio" src="music.mp4" preload="metadata"></audio>
+   </div>
+   <div class="firstTeamArea">
+    <div class="teamListHead"><div><span class="eyebrow">HOST CONTROL</span><h3>Кой отговори пръв?</h3></div><span class="chip">Избери победителя</span></div>
+    <p class="hint">След като избереш отбора, останалите ще бъдат подредени на случаен принцип.</p>
+    <div id="firstTeamChoices" class="firstTeamChoices"></div>
+    <div class="startOrderFooter"><div><small>ПРЕДВАРИТЕЛЕН РЕД</small><strong id="orderPreview">Очаква избор на победител</strong></div><button class="primary launchBtn" id="confirmFirstTeam" disabled onclick="confirmFirstTeam()">✦ ЗАПОЧНИ ИГРАТА ✦</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="gameScreen" class="screen">
+  <div class="eyebrow">Chapter IV · The game is on</div><h1 id="gameTitle">Fr ❤️’s New Year’s Eve Quiz</h1><p class="subtitle">Избери категория и стойност. Водещият определя кой отбор е реагирал пръв.</p>
+  <div class="turnBar" id="turnBar"><div class="turnNow"><small>СЕГА Е РЕД НА</small><strong id="turnTeam">—</strong><span id="turnPulse">✦</span></div><div class="turnNext"><small>СЛЕДВАЩИ</small><span id="turnQueue">—</span></div></div><div class="scoreboard" id="scoreboard"></div>
+  <div class="panel"><div class="panelHead"><div><h2>Игрово табло</h2><p>Използваните клетки ще бъдат маркирани автоматично.</p></div><span class="chip" id="remainingBadge">0 въпроса остават</span></div><div class="boardWrap"><div class="board" id="board"></div></div>
+  </div>
+ </section>
+
+ <section id="questionScreen" class="screen">
+  <div class="questionTop"><div class="eyebrow">THE QUESTION</div><div class="questionPoints" id="questionMeta"></div></div>
+  <div class="questionPanel panel"><div id="doubleBanner" class="doubleBanner hidden">✦ DOUBLE POINTS ✦</div><div class="questionText" id="questionText"></div><div class="answerText hidden" id="answerText"></div><div class="hint" id="questionNote"></div></div>
+  <div class="hostDock panel"><div class="hostTop"><div><small>ВОДЕЩ</small><strong id="attemptBadge">Първи опит</strong></div><div class="hostStatus" id="attemptStatus">Избери отбор</div></div>
+   <div class="teamPick" id="answerTeams"></div>
+   <div class="hostActions"><button class="good" id="correctBtn" onclick="markCorrect()">✓ Вярно</button><button class="danger" id="wrongBtn" onclick="markWrong()">✕ Грешно</button><button class="outline" onclick="revealAnswer()">Разкрий отговора</button><button class="secondary" onclick="backToBoard()">← Табло</button><button class="primary continueBtn hidden" id="continueBtn" onclick="continueAfterQuestion()">Продължи към следващия въпрос →</button></div>
+  </div>
+ </section>
+
+ <section id="resultsScreen" class="screen">
+  <div class="eyebrow">The night belongs to you</div><h1>And the winner is...</h1><p class="subtitle">Една вечер, която ще се помни. Ето го финалното класиране.</p>
+  <div class="panel" style="text-align:center"><div style="font-size:3rem">🏆</div><h2 id="winnerTitle">Поздравления!</h2><div id="winnerList"></div><div class="winnerPodium" id="podium"></div><h2 style="margin-top:18px">Статистика по отбори</h2><div id="teamStats"></div>
+   <div class="actions" style="justify-content:center"><button class="outline" onclick="downloadResults()">↓ Изтегли резултатите</button><button class="primary" onclick="newGame()">✦ Нова игра</button></div>
+  </div>
+ </section>
+</main>
+<footer class="footer">MIDNIGHT ROYALE · A NEW YEAR'S EVE EXPERIENCE · ✧</footer>
+<div id="toast" class="toast hidden"></div><div id="confetti"></div>
+<script type="application/json" id="questionData">{"formatVersion":1,"eventName":"MIDNIGHT ROYALE · TEST EDITION","questions":[{"id":"test-001","category":"Кино и сериали","points":100,"question":"Как се казва кафенето, в което се срещат героите от „Приятели“?","answer":"Central Perk"},{"id":"test-002","category":"Кино и сериали","points":200,"question":"Какво е второто име на Рос Гелър?","answer":"Юстас"},{"id":"test-003","category":"Кино и сериали","points":300,"question":"В кой град се развива действието на „Приятели“?","answer":"Ню Йорк"},{"id":"test-004","category":"Кино и сериали","points":400,"question":"Как се казва маймуната на Рос?","answer":"Марсел"},{"id":"test-005","category":"Кино и сериали","points":500,"question":"Каква е професията на Чандлър?","answer":"Статистически анализ и преконфигуриране на данни"},{"id":"test-006","category":"Музика","points":100,"question":"Колко струни има стандартната китара?","answer":"Шест"},{"id":"test-007","category":"Музика","points":200,"question":"Коя група изпълнява „Bohemian Rhapsody“?","answer":"Queen"},{"id":"test-008","category":"Музика","points":300,"question":"Кой е известен като Краля на попа?","answer":"Майкъл Джексън"},{"id":"test-009","category":"Музика","points":400,"question":"Коя певица издава албума „1989“?","answer":"Тейлър Суифт"},{"id":"test-010","category":"Музика","points":500,"question":"Кой композитор пише „Лунната соната“?","answer":"Лудвиг ван Бетовен"},{"id":"test-011","category":"Обща култура","points":100,"question":"Колко дни има една високосна година?","answer":"366"},{"id":"test-012","category":"Обща култура","points":200,"question":"Коя е столицата на Австралия?","answer":"Канбера"},{"id":"test-013","category":"Обща култура","points":300,"question":"Коя планета е известна като Червената планета?","answer":"Марс"},{"id":"test-014","category":"Обща култура","points":400,"question":"Кой е най-големият океан?","answer":"Тихият океан"},{"id":"test-015","category":"Обща култура","points":500,"question":"Кой химичен елемент има символ W?","answer":"Волфрам"},{"id":"test-016","category":"Логика","points":100,"question":"Колко месеца имат 28 дни?","answer":"Всичките 12"},{"id":"test-017","category":"Логика","points":200,"question":"Ако изпревариш втория в състезание, на кое място си?","answer":"Втори"},{"id":"test-018","category":"Логика","points":300,"question":"Какво става по-мокро, колкото повече суши?","answer":"Кърпата"},{"id":"test-019","category":"Логика","points":400,"question":"Имаш 3 ябълки и вземеш 2. Колко имаш?","answer":"Две"},{"id":"test-020","category":"Логика","points":500,"question":"Кое число следва: 2, 6, 12, 20, 30, ...?","answer":"42"},{"id":"test-021","category":"България","points":100,"question":"Коя е столицата на България?","answer":"София"},{"id":"test-022","category":"България","points":200,"question":"Кой е най-високият връх в България?","answer":"Мусала"},{"id":"test-023","category":"България","points":300,"question":"Коя река минава през Велико Търново?","answer":"Янтра"},{"id":"test-024","category":"България","points":400,"question":"През коя година България се присъединява към ЕС?","answer":"2007"},{"id":"test-025","category":"България","points":500,"question":"Кой български владетел приема християнството?","answer":"Княз Борис I"}]}</script>
+<script>
+const $=id=>document.getElementById(id);
+const defaultState={eventName:"MIDNIGHT ROYALE",categories:[],pointValues:[100,200,300,400,500],questions:[],teams:[],scores:{},used:[],boardChoices:{},current:null,attempted:[],selectedTeam:null,wagers:{},wagersLocked:false,finalDone:false,finalQuestion:null,doubleQuestions:[],turnOrder:[],turnIndex:0,teamStats:{}};
+let state=structuredClone(defaultState);
+const demoQuestions=[
+["Кино и сериали",100,"Как се казва кафенето, в което се срещат героите от „Приятели“?","Central Perk"],
+["Кино и сериали",200,"Какво е второто име на Рос Гелър?","Юстас"],
+["Кино и сериали",300,"В кой град се развива действието на „Приятели“?","Ню Йорк"],
+["Кино и сериали",400,"Как се казва маймуната на Рос?","Марсел"],
+["Кино и сериали",500,"Каква е професията на Чандлър?","Статистически анализ и преконфигуриране на данни"],
+["Музика",100,"Колко струни има стандартната китара?","Шест"],
+["Музика",200,"Коя група изпълнява „Bohemian Rhapsody“?","Queen"],
+["Музика",300,"Кой е известен като Краля на попа?","Майкъл Джексън"],
+["Музика",400,"Коя певица издава албума „1989“?","Тейлър Суифт"],
+["Музика",500,"Кой композитор пише „Лунната соната“?","Лудвиг ван Бетовен"],
+["Обща култура",100,"Колко дни има една високосна година?","366"],
+["Обща култура",200,"Коя е столицата на Австралия?","Канбера"],
+["Обща култура",300,"Коя планета е известна като Червената планета?","Марс"],
+["Обща култура",400,"Кой е най-големият океан?","Тихият океан"],
+["Обща култура",500,"Кой химичен елемент има символ W?","Волфрам"],
+["Логика",100,"Колко месеца имат 28 дни?","Всичките 12"],
+["Логика",200,"Ако изпревариш втория в състезание, на кое място си?","Втори"],
+["Логика",300,"Какво става по-мокро, колкото повече суши?","Кърпата"],
+["Логика",400,"Имаш 3 ябълки и вземеш 2. Колко имаш?","Две"],
+["Логика",500,"Кое число следва: 2, 6, 12, 20, 30, ...?","42"],
+["България",100,"Коя е столицата на България?","София"],
+["България",200,"Кой е най-високият връх в България?","Мусала"],
+["България",300,"Коя река минава през Велико Търново?","Янтра"],
+["България",400,"През коя година България се присъединява към ЕС?","2007"],
+["България",500,"Кой български владетел приема християнството?","Княз Борис I"]
+];
+const builtInQuestionFile={formatVersion:1,eventName:"MIDNIGHT ROYALE · TEST EDITION",questions:demoQuestions.map((q,i)=>({id:"test-"+String(i+1).padStart(3,"0"),category:q[0],points:q[1],question:q[2],answer:q[3]}))};
+function loadBuiltInQuestionFile(){const source=JSON.parse(document.getElementById("questionData").textContent);state.eventName="Fr ❤️’s New Year’s Eve Quiz";state.questions=source.questions.map((q,i)=>({...q,id:q.id||"question-"+(i+1)}));state.categories=[...new Set(state.questions.map(q=>q.category))];state.pointValues=[...new Set(state.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);state.testPackVersion=3;persist()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.add("hidden"),2600)}
+function persist(){try{localStorage.setItem("midnight-royale-v2",JSON.stringify(state))}catch(e){}}
+function show(id,step){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".step").forEach(el=>{let n=+el.dataset.step;el.classList.toggle("active",n===step);el.classList.toggle("done",n<step)});window.scrollTo({top:0,behavior:"instant"})}
+function goSetup(){goTeams()}
+function goTeams(){show("teamsScreen",1);renderTeams()}
+function goReady(){beginGame()}
+function goGame(){show("gameScreen",3);renderGame()}
+
+function syncSetup(){state.eventName=$("eventName").value.trim()||"MIDNIGHT ROYALE";state.pointValues=[...new Set(state.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);persist()}
+function addCategory(){let n=$("categoryInput").value.trim();if(!n)return toast("Въведи име на категория.");if(state.categories.includes(n))return toast("Категорията вече съществува.");state.categories.push(n);$("categoryInput").value="";persist();renderSetup()}
+function removeCategory(n){if(!confirm("Да премахна категорията и всички нейни въпроси?"))return;state.categories=state.categories.filter(x=>x!==n);state.questions=state.questions.filter(q=>q.category!==n);persist();renderSetup()}
+function renderSetup(){
+ $("eventName").value=state.eventName;state.pointValues=[...new Set(state.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);
+ $("categoryList").innerHTML=state.categories.map(c=>`<div class="categoryEntry"><span>✧ <b>${esc(c)}</b></span><button class="danger smallbtn" onclick="removeCategory(${JSON.stringify(c)})">Премахни</button></div>`).join("")||'<p class="hint">Все още няма категории.</p>';
+ $("questionBadge").textContent=state.questions.length+" въпроса";$("statQuestions").textContent=state.questions.length;$("statCategories").textContent=state.categories.length;
+ let cells=state.categories.length*state.pointValues.length,filled=state.categories.reduce((n,c)=>n+state.pointValues.filter(p=>state.questions.some(q=>q.category===c&&q.points===p)).length,0);
+ $("statCoverage").textContent=cells?Math.round(filled/cells*100)+"%":"0%";
+}
+function addTeam(){
+ let name=$("teamInput").value.trim(), raw=$("participantInput").value.trim();
+ if(!name)return toast("Въведи име на отбор.");
+ if(state.teams.some(t=>t.name.toLowerCase()===name.toLowerCase()))return toast("Има отбор с това име.");
+ let participants=raw.split(",").map(x=>x.trim()).filter(Boolean);
+ state.teams.push({id:"team-"+Date.now()+"-"+Math.random().toString(16).slice(2),name,participants});
+ $("teamInput").value="";$("participantInput").value="";persist();renderTeams();sound("add");
+}
+function removeTeam(id){state.teams=state.teams.filter(t=>t.id!==id);persist();renderTeams();sound("tap")}
+function renderTeams(){
+ const colors=["#e2bd69","#8fb8db","#d28d76","#b49ad9","#8ac5a5"];
+ $("teamBadge").textContent=state.teams.length+" отбора";
+ $("teamList").innerHTML=state.teams.map((t,i)=>{
+  let members=Array.isArray(t.participants)?t.participants:[];
+  return `<article class="teamCard" style="--team-accent:${colors[i%colors.length]}">
+   <div class="teamCardTop"><div class="teamAvatar">${String(i+1).padStart(2,"0")}</div><div class="teamCardTitle"><small>TEAM ${String(i+1).padStart(2,"0")}</small><h3>${esc(t.name)}</h3></div><button class="removeTeam" onclick="removeTeam('${t.id}')" aria-label="Премахни отбор">×</button></div>
+   <div class="teamMembers"><span class="membersLabel">УЧАСТНИЦИ</span>${members.length?members.map(n=>`<span class="memberChip">${esc(n)}</span>`).join(""):'<span class="noMembers">Все още няма добавени участници</span>'}</div>
+  </article>`;
+ }).join("")||'<div class="emptyTeams"><span>♛</span><strong>Твоето състезание започва тук</strong><small>Добави първите два отбора, за да започнете.</small></div>';
+}
+function initTurnOrder(){
+ const ids=state.teams.map(t=>t.id).sort(()=>Math.random()-.5);
+ state.turnOrder=ids;state.turnIndex=0;
+ state.teamStats={};state.teams.forEach(t=>state.teamStats[t.id]={correct:0,stolen:0,wrong:0,attempts:0});
+}
+function activeTurnId(){return state.turnOrder.length?state.turnOrder[state.turnIndex%state.turnOrder.length]:state.teams[0]?.id}
+function updateTurnBar(){
+ const current=state.teams.find(t=>t.id===activeTurnId());
+ $("turnTeam").textContent=current?.name||"—";
+ $("turnBar")?.classList.add("turnActive");
+ const upcoming=state.turnOrder.slice(state.turnIndex+1).concat(state.turnOrder.slice(0,state.turnIndex+1)).slice(0,Math.min(3,state.teams.length-1)).map(id=>state.teams.find(t=>t.id===id)?.name).filter(Boolean);
+ $("turnQueue").textContent=upcoming.join("  ›  ")||"—";
+}
+function beginGame(){
+ if(state.teams.length<2)return toast("Добави поне два отбора.");
+ if(!state.questions.length||!state.categories.length)return toast("JSON базата няма въпроси или категории.");
+ let missing=[];state.categories.forEach(c=>state.pointValues.forEach(p=>{if(!state.questions.some(q=>q.category===c&&Number(q.points)===Number(p)))missing.push(c+" · "+p)}));
+ if(missing.length&&!confirm("Няма въпроси за "+missing.length+" клетки. Те ще останат празни. Да продължим?"))return;
+ state.scores={};state.teams.forEach(t=>state.scores[t.id]=0);state.used=[];state.attempted=[];state.boardChoices={};
+ state.categories.forEach(c=>state.pointValues.forEach(p=>{let pool=state.questions.filter(q=>q.category===c&&Number(q.points)===Number(p));if(pool.length){let q=pool[Math.floor(Math.random()*pool.length)];state.boardChoices[c+"::"+p]=q.id}}));
+ let available=Object.values(state.boardChoices);let doubleCount=available.length>=3?(Math.random()<.5?2:3):Math.min(available.length,2);
+ state.doubleQuestions=available.slice().sort(()=>Math.random()-.5).slice(0,doubleCount);
+ state.turnOrder=[];state.turnIndex=0;state.teamStats={};state.teams.forEach(t=>state.teamStats[t.id]={correct:0,stolen:0,wrong:0,attempts:0});
+ state.finalDone=false;state.selectedFirstTeam=null;state.previewOrder=null;persist();
+ renderFirstTeamChoices();show("turnSelectScreen",2);
+}
+let clipSeconds=5,clipStopTimer=null;
+function setClipDuration(seconds){
+ clipSeconds=seconds;
+ document.querySelectorAll(".durationBtn").forEach(b=>b.classList.toggle("active",Number(b.dataset.seconds)===seconds));
+ $("clipStatus").textContent="Откъсът ще продължи "+seconds+" секунди.";
+}
+function renderFirstTeamChoices(){
+ $("firstTeamChoices").innerHTML=state.teams.map((t,i)=>`<button class="firstTeamChoice ${state.selectedFirstTeam===t.id?"selected":""}" onclick="selectFirstTeam('${t.id}')"><span class="firstChoiceNo">${String(i+1).padStart(2,"0")}</span><span><b>${esc(t.name)}</b><small>${(t.participants||[]).map(esc).join(" · ")||"Без посочени участници"}</small></span><span class="firstChoiceCheck">${state.selectedFirstTeam===t.id?"✓":"○"}</span></button>`).join("");
+ $("confirmFirstTeam").disabled=!state.selectedFirstTeam;
+ let first=state.teams.find(t=>t.id===state.selectedFirstTeam);
+ if(first){
+  let rest=state.teams.filter(t=>t.id!==first.id).slice().sort(()=>Math.random()-.5);
+  $("orderPreview").textContent=[first.name,...rest.map(t=>t.name)].join("  →  ");
+ }else $("orderPreview").textContent="Очаква избор на победител";
+}
+function selectFirstTeam(id){state.selectedFirstTeam=id;state.previewOrder=[id,...state.teams.filter(t=>t.id!==id).map(t=>t.id).sort(()=>Math.random()-.5)];renderFirstTeamChoices();sound("correct")}
+function confirmFirstTeam(){
+ if(!state.selectedFirstTeam)return toast("Избери отбора, който е отговорил пръв.");
+ const winner=state.selectedFirstTeam;
+ const rest=state.previewOrder?.[0]===winner?state.previewOrder.slice(1):state.teams.filter(t=>t.id!==winner).map(t=>t.id).sort(()=>Math.random()-.5);
+ state.turnOrder=[winner,...rest];state.turnIndex=0;persist();sound("win");goGame();toast("Първи започва "+state.teams.find(t=>t.id===winner).name+"!");
+}
+function stopClip(){
+ if(clipStopTimer){clearTimeout(clipStopTimer);clipStopTimer=null}
+ const audio=$("musicAudio");if(audio){audio.pause()}
+ $("clipStatus").textContent="Възпроизвеждането е спряно.";
+ $("playClipBtn").textContent="▶ Пусни откъса";
+}
+function playClip(){
+ const audio=$("musicAudio");
+ if(!audio.currentSrc)return toast("Не е намерен music.mp4. Постави файла до index.html и презареди играта.");
+ const start=Math.max(0,Number($("clipStart").value)||0);
+ if(clipStopTimer){clearTimeout(clipStopTimer);clipStopTimer=null}
+ try{
+  audio.pause();
+  const begin=()=>{audio.currentTime=Math.min(start,Math.max(0,(audio.duration||start)-.05));audio.play().then(()=>{
+   $("clipStatus").textContent="♫ Възпроизвежда се · "+clipSeconds+" сек.";
+   $("playClipBtn").textContent="↻ Пусни отново";
+   clipStopTimer=setTimeout(()=>{stopClip();$("clipStatus").textContent="Откъсът приключи · можеш да го повториш.";},clipSeconds*1000);
+  }).catch(()=>toast("Браузърът не успя да пусне аудиото."))};
+  if(audio.readyState>=1)begin();else{audio.addEventListener("loadedmetadata",begin,{once:true});audio.load()}
+ }catch(e){toast("Неуспешно зареждане на аудио файла.")}
+}
+function renderGame(){
+ $("gameTitle").textContent=state.eventName;
+ $("scoreboard").innerHTML=state.teams.map(t=>`<div class="scoreCard ${state.lastScoreGain?.teamId===t.id?"scoreGain":""}"><small>${esc(t.name)}</small><b class="${state.lastScoreGain?.teamId===t.id?"scoreNumberGain":""}">${state.scores[t.id]||0}</b><small>ТОЧКИ</small>${state.lastScoreGain?.teamId===t.id?`<em class="scoreDelta">+${state.lastScoreGain.points}</em>`:""}</div>`).join("");
+ state.lastScoreGain=null;
+ let out="";state.categories.forEach((c,ci)=>{
+  let cells=state.pointValues.map(p=>{let id=state.boardChoices[c+"::"+p],q=state.questions.find(x=>x.id===id),used=q&&state.used.includes(q.id);
+   return `<button class="tile ${used?"used":""}" ${!q||used?"disabled":""} onclick="openQuestion('${id||""}')" aria-label="${esc(c)} · ${p} точки${used?", използван":""}">${used?'<span class="usedMark">✓</span>':q?`<strong>${p}</strong><small>ТОЧКИ</small>`:"—"}</button>`;
+  }).join("");
+  out+=`<section class="categoryColumn" style="--column-index:${ci}"><div class="catHead"><span class="catIndex">0${ci+1}</span><strong>${esc(c)}</strong></div><div class="categoryTiles">${cells}</div></section>`;
+ });
+ $("board").style.setProperty("--cols",state.categories.length||1);$("board").style.setProperty("--rows",(state.pointValues.length+1));$("board").innerHTML=out;
+ let total=Object.keys(state.boardChoices).length,used=state.used.length;$("remainingBadge").textContent=Math.max(0,total-used)+" въпроса остават";updateTurnBar();
+}
+function openQuestion(id){
+ sound("tap");
+ let q=state.questions.find(x=>x.id===id);if(!q)return;
+ state.current=q;if(!state.used.includes(id))state.used.push(id);state.current.isDouble=state.doubleQuestions.includes(id);state.attempted=[];state.selectedTeam=activeTurnId();
+ $("questionMeta").textContent=q.category.toUpperCase()+" · "+q.points+" ТОЧКИ";
+ $("doubleBanner").classList.add("hidden");$("doubleBanner").classList.remove("doubleReveal");
+ $("questionText").textContent=q.question;$("questionText").style.opacity="0";$("questionText").style.transform="translateY(12px)";
+ $("answerText").innerHTML='<span class="answerLabel">ПРАВИЛЕН ОТГОВОР</span><strong>'+esc(q.answer)+'</strong>';$("answerText").classList.add("hidden");$("continueBtn").classList.add("hidden");$("continueBtn").disabled=false;$("continueBtn").textContent="Продължи към следващия въпрос →";$("continueBtn").classList.remove("continueReady");$("questionNote").textContent=q.explanation||"";state.questionResolved=false;
+ $("attemptStatus").textContent="Първи отговор: "+(state.teams.find(t=>t.id===state.selectedTeam)?.name||"—");
+ renderAnswerTeams();show("questionScreen",3);
+ if(state.current.isDouble){setTimeout(()=>{$("doubleBanner").classList.remove("hidden");$("doubleBanner").classList.add("doubleReveal")},150);setTimeout(()=>{$("questionText").style.transition="opacity .55s,transform .55s";$("questionText").style.opacity="1";$("questionText").style.transform="none"},1350)}
+ else {setTimeout(()=>{$("questionText").style.transition="opacity .4s,transform .4s";$("questionText").style.opacity="1";$("questionText").style.transform="none"},80)}
+}
+function renderAnswerTeams(){
+ $("answerTeams").innerHTML=state.teams.filter(t=>!state.attempted.includes(t.id)).map(t=>`<button class="${t.id===state.selectedTeam?"primary":"secondary"}" onclick="selectTeam('${t.id}')">${esc(t.name)}</button>`).join("")||'<span class="hint">Няма останали отбори за кражба.</span>';
+ $("attemptBadge").textContent=state.attempted.length?"КРАЖБА · ОПИТ "+(state.attempted.length+1):"ПЪРВИ ОПИТ";
+ $("correctBtn").disabled=!state.selectedTeam;$("wrongBtn").disabled=!state.selectedTeam;
+}
+function selectTeam(id){if(state.attempted.includes(id))return;state.selectedTeam=id;let t=state.teams.find(x=>x.id===id);$("attemptStatus").textContent="Избран отбор: "+t.name;renderAnswerTeams()}
+function revealAnswer(){$("answerText").classList.remove("hidden");$("continueBtn").classList.remove("hidden");$("continueBtn").classList.add("continueReady")}
+function markCorrect(){
+ if(!state.selectedTeam||state.questionResolved)return toast("Избери отбор или продължи към следващия въпрос.");
+ let team=state.teams.find(t=>t.id===state.selectedTeam),stats=state.teamStats[team.id]||(state.teamStats[team.id]={correct:0,stolen:0,wrong:0,attempts:0});
+ let wasSteal=state.attempted.length>0;stats.correct++;stats.attempts++;if(wasSteal)stats.stolen++;
+ let earned=state.current.points*(state.current.isDouble?2:1);state.scores[team.id]=(state.scores[team.id]||0)+earned;state.lastScoreGain={teamId:team.id,points:earned};
+ state.questionResolved=true;sound("correct");$("answerText").classList.remove("hidden");$("continueBtn").classList.remove("hidden");$("continueBtn").classList.add("continueReady");
+ $("answerTeams").innerHTML=`<div class="resolvedTeam">✓ ${esc(team.name)} · +${earned} точки${wasSteal?" · ОТКРАДНАТ ВЪПРОС":""}</div>`;
+ $("attemptStatus").textContent="Отговорът е приет — "+team.name+" печели "+earned+" точки.";
+ $("correctBtn").disabled=true;$("wrongBtn").disabled=true;$("attemptBadge").textContent="ВЪПРОСЪТ Е РЕШЕН";
+ toast("Точките са добавени. Водещият може да продължи.");
+}
+function markWrong(){
+ if(!state.selectedTeam||state.questionResolved)return toast("Избери отбор.");
+ let team=state.teams.find(t=>t.id===state.selectedTeam),stats=state.teamStats[team.id]||(state.teamStats[team.id]={correct:0,stolen:0,wrong:0,attempts:0});
+ stats.wrong++;stats.attempts++;sound("wrong");state.attempted.push(team.id);state.selectedTeam=null;
+ if(state.attempted.length>=state.teams.length){
+  state.questionResolved=true;
+  $("attemptStatus").textContent="Няма верен отговор. Натисни „Покажи правилния отговор“, след което продължи.";
+  $("answerTeams").innerHTML='<div class="resolvedTeam missed">✕ Всички отбори пропуснаха</div>';
+  $("correctBtn").disabled=true;$("wrongBtn").disabled=true;$("attemptBadge").textContent="ОПИТИТЕ ПРИКЛЮЧИХА";
+ } else {
+  $("attemptStatus").textContent="Грешен отговор от "+team.name+". Следва кражба — избери друг отбор.";
+  renderAnswerTeams();toast("Кражба! Следващият отбор може да опита.");
+ }
+}
+function continueAfterQuestion(){
+ if(!state.current)return;
+ if(!state.used.includes(state.current.id))state.used.push(state.current.id);
+ state.turnIndex=(state.turnIndex+1)%Math.max(1,state.turnOrder.length);persist();
+ $("continueBtn").disabled=true;$("continueBtn").textContent="ЗАРЕЖДАНЕ…";
+ setTimeout(()=>{
+  state.current=null;state.selectedTeam=null;
+  if(state.used.length>=Object.keys(state.boardChoices).length){renderResults();show("resultsScreen",4);fireConfetti();return}
+  goGame();
+ },280);
+}
+function finishQuestion(msg){continueAfterQuestion()}
+function renderResults(){
+ sound("win");
+ let ranked=[...state.teams].sort((a,b)=>(state.scores[b.id]||0)-(state.scores[a.id]||0));
+ $("winnerTitle").textContent=ranked.length?ranked[0].name+" печели Fr ❤️’s New Year’s Eve Quiz!":"Играта приключи";$("winnerTitle").classList.add("winnerReveal");
+ $("winnerList").innerHTML=ranked.map((t,i)=>`<div class="teamEntry"><span><b>${i+1}. ${esc(t.name)}</b></span><strong style="color:var(--gold2)">${state.scores[t.id]||0} т.</strong></div>`).join("");
+ let order=[ranked[1],ranked[0],ranked[2]],classes=["second","first","third"],medals=["🥈","🥇","🥉"];
+ $("podium").innerHTML=order.map((t,i)=>t?`<div class="pod ${classes[i]}"><div class="medal">${medals[i]}</div><b>${i===0?2:i===1?1:3}</b><div class="podName">${esc(t.name)}</div><div>${state.scores[t.id]||0} т.</div></div>`:"").join("");
+ $("teamStats").innerHTML='<div class="statsGrid">'+state.teams.map(t=>{let x=state.teamStats[t.id]||{correct:0,stolen:0,wrong:0,attempts:0};return `<div class="statsCard"><b>${esc(t.name)}</b><span>Верни отговори: ${x.correct}</span><span>Откраднати: ${x.stolen}</span><span>Грешни: ${x.wrong}</span><span>Общо опити: ${x.attempts}</span></div>`}).join("")+'</div>';
+}
+function downloadResults(){let ranked=[...state.teams].sort((a,b)=>(state.scores[b.id]||0)-(state.scores[a.id]||0));let data={eventName:state.eventName,finishedAt:new Date().toISOString(),ranking:ranked.map((t,i)=>({place:i+1,team:t.name,points:state.scores[t.id]||0,statistics:state.teamStats[t.id]||{}}))};downloadFile("midnight-royale-results.json",JSON.stringify(data,null,2))}
+function newGame(){
+ if(!confirm("Да започнем нова игра със същите настройки и отбори?"))return;
+ state.scores={};state.used=[];state.attempted=[];state.teamStats={};state.teams.forEach(t=>state.teamStats[t.id]={correct:0,stolen:0,wrong:0,attempts:0});state.lastScoreGain=null;state.current=null;state.boardChoices={};state.categories.forEach(c=>state.pointValues.forEach(p=>{let pool=state.questions.filter(q=>q.category===c&&q.points===p);if(pool.length)state.boardChoices[c+"::"+p]=pool[Math.floor(Math.random()*pool.length)].id}));
+ let avail=Object.values(state.boardChoices),dc=avail.length>=3?(Math.random()<.5?2:3):Math.min(avail.length,2);state.doubleQuestions=avail.slice().sort(()=>Math.random()-.5).slice(0,dc);state.selectedFirstTeam=null;state.previewOrder=null;state.turnOrder=[];persist();renderFirstTeamChoices();show("turnSelectScreen",2);
+}
+function templateObject(){return {formatVersion:1,eventName:"MIDNIGHT ROYALE",pointValues:[100,200,300,400,500],categories:["Кино и сериали","Музика","Обща култура"],questions:[{id:"film-001",category:"Кино и сериали",points:100,question:"Как се казва кафенето, в което се срещат героите от „Приятели“?",answer:"Central Perk",explanation:"Кафенето е едно от основните места в сериала."},{id:"music-001",category:"Музика",points:200,question:"Коя група изпълнява „Bohemian Rhapsody“?",answer:"Queen"},{id:"culture-001",category:"Обща култура",points:300,question:"Коя е столицата на Австралия?",answer:"Канбера"}]}}
+function downloadTemplate(){downloadFile("midnight-royale-question-template.json",JSON.stringify(templateObject(),null,2));toast("JSON шаблонът е изтеглен.")}
+function exportJSON(){let data={formatVersion:1,eventName:state.eventName,pointValues:state.pointValues,categories:state.categories,questions:state.questions};downloadFile("midnight-royale-questions.json",JSON.stringify(data,null,2));toast("Базата с въпроси е експортирана.")}
+function downloadFile(name,data){let blob=new Blob([data],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importJSON(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let data=JSON.parse(reader.result);let errors=validateJSON(data);if(errors.length){$("importStatus").innerHTML="<b>Файлът не е зареден:</b><br>"+errors.map(esc).join("<br>");return}
+ let cats=Array.isArray(data.categories)&&data.categories.length?data.categories:[...new Set(data.questions.map(q=>String(q.category||"").trim()).filter(Boolean))];
+ state.eventName=data.eventName||state.eventName;state.categories=[...new Set(cats)];state.pointValues=[...new Set(data.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);state.questions=data.questions.map((q,i)=>({id:String(q.id||"import-"+Date.now()+"-"+i),category:String(q.category).trim(),points:Number(q.points),question:q.question,answer:q.answer,explanation:q.explanation||""}));state.doubleQuestions=[];persist();renderSetup();$("importStatus").innerHTML="✓ Успешен импорт: <b>"+state.questions.length+" въпроса</b>, "+state.categories.length+" автоматично заредени категории. Точките са заредени от JSON файла.";toast("JSON базата е заредена.")}catch(err){$("importStatus").textContent="JSON файлът не може да бъде прочетен. Провери синтаксиса."}};reader.readAsText(file);e.target.value=""}
+function validateJSON(d){let e=[];if(!d||typeof d!=="object")return["Коренът трябва да бъде JSON обект."];if(!Array.isArray(d.questions)||!d.questions.length)e.push("questions трябва да е непразен масив.");if(e.length)return e;let cats=Array.isArray(d.categories)&&d.categories.length?d.categories:[...new Set(d.questions.map(q=>String(q.category||"").trim()).filter(Boolean))];if(!cats.length)e.push("Не са открити категории във файла.");d.questions.forEach((q,i)=>{let n=i+1;if(!q.category)e.push("Въпрос "+n+": липсва category.");if(!cats.includes(q.category))e.push("Въпрос "+n+": категорията не е в categories.");if(!Number.isFinite(Number(q.points))||Number(q.points)<=0)e.push("Въпрос "+n+": points трябва да е положително число.");if(typeof q.question!=="string"||!q.question.trim())e.push("Въпрос "+n+": липсва question.");if(typeof q.answer!=="string"||!q.answer.trim())e.push("Въпрос "+n+": липсва answer.")});return e.slice(0,12)}
+function loadDemo(){if(!confirm("Да заменя текущата база с вградения тестов JSON?"))return;loadBuiltInQuestionFile();renderSetup();$("importStatus").textContent="Зареден е тестовият JSON: 25 въпроса в 5 категории. Категориите са извлечени от самия файл.";toast("Тестовият JSON е зареден.")}
+let soundEnabled=true,audioCtx=null;
+function toggleSound(){soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"♫ SOUND ON":"♫ SOUND OFF";if(soundEnabled)sound("tap")}
+function sound(kind="tap"){
+ if(!soundEnabled)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  audioCtx=audioCtx||new AC();if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const notes=kind==="win"?[523.25,659.25,783.99]:kind==="add"?[440,587.33]:kind==="wrong"?[220,185]:kind==="correct"?[587.33,783.99,987.77]:[440,554.37];
+  notes.forEach((hz,i)=>{let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.setValueAtTime(hz,now+i*.085);gain.gain.setValueAtTime(.0001,now+i*.085);gain.gain.exponentialRampToValueAtTime(kind==="win"?.045:.025,now+i*.085+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.22);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+i*.085);osc.stop(now+i*.085+.24)});
+ }catch(e){}
+}
+function fireConfetti(){let root=$("confetti");root.innerHTML="";for(let i=0;i<110;i++){let p=document.createElement("i");p.className="confettiPiece";p.style.left=Math.random()*100+"%";p.style.setProperty("--drift",(Math.random()*240-120)+"px");p.style.animationDelay=Math.random()*1.8+"s";p.style.background=["#f8e6ae","#d8b15c","#fff","#9db9e2","#d49a6a"][i%5];root.appendChild(p)}setTimeout(()=>root.innerHTML="",6500)}
+// Subtle animated night sky with occasional fireworks.
+const canvas=$("sky"),ctx=canvas.getContext("2d");let W,H,stars=[],bursts=[];
+function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";stars=Array.from({length:85},()=>({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.3+.3,a:Math.random()*.6+.15}))}
+function burst(){let x=Math.random()*W,y=(.12+Math.random()*.42)*H,colors=["#f8df9c","#d8b15c","#c5d7f4","#e9a978"];let color=colors[Math.floor(Math.random()*colors.length)];bursts.push({x,y,age:0,parts:Array.from({length:34},()=>({a:Math.random()*Math.PI*2,s:(1+Math.random()*3)*devicePixelRatio})) ,color})}
+function drawSky(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{ctx.globalAlpha=s.a*(.7+.3*Math.sin(Date.now()/900+s.x));ctx.fillStyle="#f8e6ae";ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+ if(Math.random()<.012&&bursts.length<3)burst();bursts=bursts.filter(b=>b.age<65);bursts.forEach(b=>{b.age++;b.parts.forEach(p=>{let dist=p.s*b.age*.55,alpha=1-b.age/65;ctx.globalAlpha=alpha;ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(b.x+Math.cos(p.a)*dist,b.y+Math.sin(p.a)*dist+b.age*.25,1.4*devicePixelRatio,0,Math.PI*2);ctx.fill()})});ctx.globalAlpha=1;requestAnimationFrame(drawSky)}
+addEventListener("resize",resize);resize();drawSky();
+try { const saved = localStorage.getItem("midnight-royale-v2"); if (saved) state = {...state, ...JSON.parse(saved)}; if (!state.testPackVersion) loadBuiltInQuestionFile(); } catch (e) { loadBuiltInQuestionFile(); }
+state.eventName="Fr ❤️’s New Year’s Eve Quiz";
+state.pointValues=[...new Set(state.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);
+state.teams=state.teams.map(t=>({...t,participants:Array.isArray(t.participants)?t.participants:[]}));
+renderTeams();
+$("musicAudio").addEventListener("error",()=>{$("clipStatus").textContent="Не е намерен music.mp4 · постави файла до index.html.";});
+</script>
+</body>
+</html>
