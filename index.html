@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Midnight Royale — New Year's Quiz</title>
+<title>Новогодишната игра на Fr ❤️ · 2026—2027</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{
@@ -514,6 +514,7 @@ body:has(#questionScreen.active) main {
  box-shadow:0 18px 45px #0007,inset 0 1px #fff1!important;
 }
 #questionScreen .questionText{max-width:1000px;text-shadow:0 4px 26px #0008}
+.questionImageWrap{width:min(420px,55vw);height:min(38vh,390px);margin:8px auto 12px;border:1px solid #d8b15c66;border-radius:16px;overflow:hidden;background:#050e20;box-shadow:0 14px 40px #0007}.questionImageWrap img{display:block;width:100%;height:100%;object-fit:contain}.questionImageWrap .imageFallback{height:100%;display:grid;place-items:center;padding:20px;color:#e8c978;text-align:center}
 #questionScreen .answerText{
  display:flex;flex-direction:column;align-items:center;gap:7px;
  padding:15px 20px;margin:12px auto 0;max-width:780px;width:100%;
@@ -656,6 +657,8 @@ body:has(#questionScreen.active) main {
 #teamsScreen > .subtitle{max-width:680px;margin-bottom:clamp(14px,2.4vh,26px)!important}
 #teamsScreen > .panel{padding:clamp(16px,2.4vw,30px)!important;border:1px solid #667e9d!important;background:linear-gradient(145deg,#102746,#09172d)!important;box-shadow:0 16px 42px #0006,inset 0 1px #fff1!important}
 .teamBuilder{display:flex;flex-direction:column;gap:22px}
+.questionPackPicker{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 18px;padding:17px 18px;border:1px solid #b58e4e66;border-radius:15px;background:linear-gradient(135deg,#172f50aa,#0c1d36aa)}
+.questionPackPicker h2{margin:2px 0;font-size:1.55rem}.questionPackPicker .eyebrow{margin:0;text-align:left;font-size:.58rem}.questionPackPicker .hint{margin:0}.packPickerActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.packStatus{grid-column:1/-1;margin:0;color:#aebbd0;font-size:.75rem;line-height:1.5}.packStatus.error{color:#ffb5bd}.packStatus.success{color:#9eebc5}
 .teamFormGrid{display:grid;grid-template-columns:1fr 1.35fr auto;align-items:end;gap:12px;padding:18px;border:1px solid #526b8b;border-radius:15px;background:linear-gradient(135deg,#172f50,#0c1d36);box-shadow:inset 0 1px #fff1}
 .teamField{display:flex;flex-direction:column;gap:8px;min-width:0}
 .teamField>span,.membersLabel{color:#d7bd80;font-size:.61rem;font-weight:900;letter-spacing:.16em}
@@ -684,12 +687,14 @@ body:has(#questionScreen.active) main {
 .teamFooter{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:15px;border-top:1px solid #405675}
 .launchBtn{padding:14px 22px!important;font-weight:900!important;letter-spacing:.04em}
 @media(max-width:760px){.topRight{gap:7px;font-size:.55rem!important}.topRight .soundToggle{padding:6px 8px!important}.teamFormGrid{grid-template-columns:1fr}.teamGrid{grid-template-columns:1fr}.teamFooter{align-items:stretch;flex-direction:column}.launchBtn{width:100%}}
+@media(max-width:760px){.questionPackPicker{grid-template-columns:1fr}.packPickerActions{justify-content:flex-start}.packStatus{grid-column:auto}}
 @media(max-width:520px){.topbar .logoText{white-space:normal;line-height:1.05}.topRight{display:none}}
 
 /* v11 — music first-to-answer round, score feedback and winner celebration */
 .turnSelectPanel{max-width:980px;margin:0 auto;padding:clamp(16px,2.4vw,30px)!important;border:1px solid #6b83a2!important;background:linear-gradient(145deg,#102746,#09172d)!important;box-shadow:0 18px 48px #0007,inset 0 1px #fff2!important}
 .musicStage{display:flex;align-items:center;gap:18px;padding:18px;border:1px solid #5b7190;border-radius:16px;background:radial-gradient(circle at 12% 50%,#d8b15c20,transparent 30%),linear-gradient(120deg,#172f50,#0a1a31)}
-.musicDisc{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:50%;border:2px solid #e6c878;background:repeating-radial-gradient(circle,#111b2d 0 5px,#263b58 6px 8px);color:#f5dc9b;font-size:2rem;box-shadow:0 0 24px #d8b15c30;animation:discSpin 7s linear infinite}
+.startGuessInputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}.startGuessCard{display:grid;grid-template-columns:1fr minmax(80px,.6fr);align-items:center;gap:12px;padding:11px 13px;border:1px solid #435b7a;border-radius:12px;background:#0b1c34}.startGuessCard strong{color:#f4dfaa}.startGuessCard input{padding:9px 10px}.guessActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}.guessResults{margin-top:12px;padding:12px 14px;border:1px solid #b68b4966;border-radius:12px;background:#d8b15c0d;color:#e8eef8;line-height:1.7}.guessResults strong{color:#ffe8a6}.questionAudioWrap{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px auto;padding:15px;border:1px solid #d8b15c66;border-radius:14px;background:#07152b}.questionAudioWrap .clipStatus{flex-basis:100%;text-align:center}.questionAudioWrap audio{display:none}.clipLengthControl{display:flex;align-items:center;gap:7px;color:#e8d59e;font-size:.85rem}.clipLengthControl select{width:auto;min-width:92px;padding:8px 10px;background:#10233e;color:#f4e3b7;border:1px solid #d8b15c66;border-radius:8px}.questionYoutubeWrap{width:min(520px,80vw);aspect-ratio:16/9;margin:12px auto;border:1px solid #d8b15c66;border-radius:12px;overflow:hidden;background:#030817}.questionYoutubeWrap iframe{display:block;width:100%;height:100%;border:0}
+.musicDisc{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:50%;border:2px solid #e6c878;background:repeating-radial-gradient(circle,#111b2d 0 5px,#263b58 6px 8px);color:#f5dc9b;font-size:2rem;box-shadow:0 0 24px #d8b15c30}
 @keyframes discSpin{to{transform:rotate(360deg)}}
 .musicCopy h2{margin:2px 0;color:#f5dfaa;font:700 1.8rem "Cormorant Garamond",serif}
 .musicCopy p{margin:0;color:#aabbd0;font-size:.84rem;line-height:1.5}
@@ -749,75 +754,86 @@ body:has(#questionScreen.active) main {
 .fixedMusicAsset{cursor:default!important;justify-content:center}
 .fixedMusicAsset:hover{background:#142b49!important;box-shadow:none!important}
 .fixedMusicAsset em{font-size:.62rem;color:#d9bd7d;font-style:normal;letter-spacing:.04em}
+
+/* A New Year's Eve at home: evergreen, cranberry and warm paper tones. */
+:root{--night:#101a18;--navy:#14231f;--navy2:#1d3028;--panel:#1b2b25;--panel2:#263b31;--gold:#c8a96b;--gold2:#f4e8cc;--gold3:#9d7c46;--cream:#f6f0e3;--muted:#c0c6b8;--line:rgba(207,182,126,.28);--green:#74b28e;--red:#cf7370;--shadow:0 20px 55px #080f0d99}
+body{background:radial-gradient(ellipse at 18% 0%,#4a2a3029,transparent 34%),radial-gradient(ellipse at 90% 25%,#526d4c22,transparent 32%),linear-gradient(145deg,#17211e,#101716 72%)}
+body:before{opacity:.055;background-image:radial-gradient(#f6f0e3 .65px,transparent .65px);background-size:27px 27px}
+.topbar{border-bottom-color:#cfb67e30;background:#111a18e8}.logoMark{border-radius:13px;border-color:#cfb67e7a;background:#24382c;color:#f6e8c8;font:800 .78rem Manrope,sans-serif;letter-spacing:.04em;box-shadow:none}.logoText{font-family:Manrope,sans-serif;font-size:1rem;letter-spacing:.025em;color:#f4e8cc}.logoText small{font-size:.52rem;letter-spacing:.2em;color:#b8c2b2}
+h1{font-family:"Cormorant Garamond",Georgia,serif;color:#f5ecd8;text-shadow:none;letter-spacing:0}h2{color:#f1e4c5}.eyebrow{color:#d7bf88;letter-spacing:.2em}
+.panel{background:linear-gradient(145deg,#20342bfa,#17231ff7);border-color:#cfb67e36;border-radius:16px;box-shadow:0 16px 42px #050a0899}.panel:before{background:linear-gradient(120deg,#f6f0e30a,transparent 38%,transparent 72%,#cc6b6410)}
+.primary{border:1px solid #d5bd85;background:#d8c28f;color:#17221d;box-shadow:0 5px 16px #080d0a55}.primary:hover{background:#e8d7ac}.secondary{border-color:#58705d;background:linear-gradient(145deg,#263d32,#1d3028);color:#f2ecdc}.outline{border-color:#8c7950;background:#182820;color:#efdfb8}
+.turnBar{border-color:#cfb67e55;background:#1b2a23}.scoreCard{border-color:#64765d;background:linear-gradient(145deg,#2c4234,#1a2922)}.scoreCard b{color:#f1dfb3}
+.catHead{border-color:#b9945d;background:#732f36;color:#fff0dc;border-radius:8px;font-family:Manrope,sans-serif;font-size:.86rem;letter-spacing:.01em}.categoryColumn:nth-child(even) .catHead{background:#31503b;border-color:#77916f}.tile{background:linear-gradient(145deg,#293f34,#1e3028);border-color:#536b58;color:#e5ca8d}.tile:hover:not(:disabled){background:#385541;box-shadow:0 0 0 2px #d4bd7d55}.tile.used{background:#141c19;color:#6b756c;border-color:#2b3630}
+.questionPanel{background:linear-gradient(145deg,#263a30,#1a2822);border-color:#cdb47766}.doubleBanner{border-color:#d6bd82;background:#d8c28f;color:#19231e;box-shadow:none;animation:none;letter-spacing:.11em}.musicStage{border-color:#61775c;background:linear-gradient(115deg,#283f32,#1d2c25);justify-content:center;text-align:center}.musicCopy{width:100%}.musicCopy h2{margin-bottom:0}.musicDisc{border:1px solid #d1b879;border-radius:18px;background:#742f36;color:#f6ead0;box-shadow:none;font-family:Manrope,sans-serif;font-size:1.35rem;font-weight:800}
+#questionNote:empty{display:none}
+.teamCard{border-color:#526b56!important;background:#1d3027!important}.teamAvatar{border-radius:10px;background:#2c4635;color:#e4cb91}.teamCardTitle h3{color:#f1e4c5}.teamMembers{border-top-color:#435849}.memberChip{background:#2b4234;border-color:#526c58;color:#eee8d7}.step.active .num,.step.done .num{background:#d6c18d;border-color:#e6d3a4;color:#17231d}.step.done{color:#b6cba8}
+input,textarea,select{border-color:#596c59;background:#121d19;color:#f6f0e3;border-radius:9px}input:focus,textarea:focus,select:focus{border-color:#d6c18d;box-shadow:0 0 0 3px #d6c18d22}.chip{border-color:#8e7950;background:#2b3629;color:#ead6a4}.footer{color:#899487;letter-spacing:.13em}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.soundToggle{border-color:#74836b!important;background:#22342a!important;color:#efe2c4!important}.soundToggle:hover{background:#30483a!important;box-shadow:none}.winnerPodium .pod.first{background:linear-gradient(145deg,#e1cb91,#b39a60);color:#18251e}.winnerPodium .pod.second{background:linear-gradient(145deg,#50765d,#284535);color:#f4ead8}.winnerPodium .pod.third{background:linear-gradient(145deg,#a84f53,#6e3038);color:#fff0df}.winnerPodium .pod.first:after{display:none}
 </style>
 </head>
 <body>
-<canvas id="sky"></canvas>
 <header class="topbar">
- <div class="logo"><div class="logoMark">✦</div><div class="logoText">Fr ❤️’s New Year’s Eve Quiz<small>NEW YEAR’S EVE · 2026 → 2027</small></div></div>
- <div class="topRight">✧ 31 DECEMBER 2026 <b>→</b> HELLO 2027 ✧ <button class="soundToggle" id="soundToggle" onclick="toggleSound()">♫ SOUND ON</button></div>
+ <div class="logo"><div class="logoMark">31</div><div class="logoText">Новогодишната игра на Fr ❤️<small>31 ДЕКЕМВРИ · 2026 / 2027</small></div></div>
+ <div class="topRight">31 ДЕКЕМВРИ <b>→</b> 1 ЯНУАРИ <button class="soundToggle" id="soundToggle" onclick="toggleSound()">♫ ЗВУК ВКЛ</button></div>
 </header>
 <main>
  <div class="stepbar" id="stepbar">
   <div class="step active" data-step="1"><span class="num">01</span> Отбори</div><i class="stepLine"></i>
-  <div class="step" data-step="2"><span class="num">02</span> Стартов ред</div><i class="stepLine"></i>
-  <div class="step" data-step="3"><span class="num">03</span> Игра</div><i class="stepLine"></i>
-  <div class="step" data-step="4"><span class="num">04</span> Резултат</div>
+  <div class="step" data-step="2"><span class="num">02</span> Първи ход</div><i class="stepLine"></i>
+  <div class="step" data-step="3"><span class="num">03</span> Табло</div><i class="stepLine"></i>
+  <div class="step" data-step="4"><span class="num">04</span> Финал</div>
  </div>
 
  <section id="teamsScreen" class="screen active">
-  <div class="eyebrow">CHAPTER I · MEET THE TEAMS</div><h1>Отборите</h1><p class="subtitle">Създай отборите и добави участниците във всеки от тях. После започваме шоуто.</p>
+  <div class="eyebrow">31 ДЕКЕМВРИ · У ДОМА</div><h1>Кой ще спечели вечерта?</h1>
   <div class="panel">
+   <div class="questionPackPicker">
+    <div><span class="eyebrow">ПАКЕТ С ВЪПРОСИ</span><h2>Въпросите</h2></div>
+    <div class="packPickerActions"><input id="questionFileInput" type="file" accept=".json,application/json" onchange="importJSON(event)" hidden><button class="outline" type="button" onclick="document.getElementById('questionFileInput').click()">Зареди пакет</button><span class="chip" id="questionPackBadge">Вграден тестов пакет</span></div>
+    <p class="packStatus" id="importStatus" aria-live="polite"></p>
+   </div>
+   <div class="divider"></div>
    <div class="teamBuilder">
     <div class="teamFormGrid">
-     <label class="teamField"><span>ИМЕ НА ОТБОРА</span><input id="teamInput" placeholder="Напр. The Lobsters" onkeydown="if(event.key==='Enter')addTeam()"></label>
-     <label class="teamField"><span>УЧАСТНИЦИ · РАЗДЕЛИ СЪС ЗАПЕТАЯ</span><input id="participantInput" placeholder="Рос, Рейчъл, Моника" onkeydown="if(event.key==='Enter')addTeam()"></label>
+     <label class="teamField"><span>ИМЕ НА ОТБОРА</span><input id="teamInput" placeholder="Напр. Снежинки" onkeydown="if(event.key==='Enter')addTeam()"></label>
+     <label class="teamField"><span>УЧАСТНИЦИ · СЪС ЗАПЕТАЯ</span><input id="participantInput" placeholder="Име, име, име" onkeydown="if(event.key==='Enter')addTeam()"></label>
      <button class="primary addTeamBtn" onclick="addTeam()">＋ Създай отбор</button>
     </div>
-    <div class="teamListHead"><div><span class="eyebrow">YOUR LINEUP</span><h3>Състав на вечерта</h3></div><span class="chip" id="teamBadge">0 отбора</span></div>
+    <div class="teamListHead"><div><span class="eyebrow">НАШАТА КОМПАНИЯ</span><h3>Отбори тази вечер</h3></div><span class="chip" id="teamBadge">0 отбора</span></div>
     <div id="teamList" class="teamGrid"></div>
-    <div class="teamFooter"><span class="hint">Минимум два отбора · Участниците се показват към всеки отбор.</span><button class="primary launchBtn" onclick="beginGame()">✦ КЪМ МУЗИКАЛНОТО ПРЕДИЗВИКАТЕЛСТВО ✦</button></div>
+    <div class="teamFooter"><span class="hint">Поне два отбора.</span><button class="primary launchBtn" onclick="beginGame()">Към първия ход</button></div>
    </div>
   </div>
  </section>
 
  <section id="turnSelectScreen" class="screen">
-  <div class="eyebrow">CHAPTER II · THE FIRST TO THE BUZZ</div>
+  <div class="eyebrow">ПЪРВИ ХОД</div>
   <h1>Кой започва?</h1>
-  <p class="subtitle">Пусни музикалния откъс. Отборите се състезават на живо, а водещият избира кой е отговорил пръв.</p>
   <div class="panel turnSelectPanel">
-   <div class="musicStage">
-    <div class="musicDisc">♫</div>
-    <div class="musicCopy"><span class="eyebrow">MUSIC CHALLENGE</span><h2>Познай песента</h2><p>Песента се зарежда автоматично от music.mp4 в директорията на проекта. Пускай откъса отново колкото пъти е необходимо.</p></div>
-   </div>
-   <div class="musicControls">
-    <div class="musicUpload fixedMusicAsset"><span>♫</span><b>ТВОЯТА ПЕСЕН</b><small>Фиксиран файл · music.mp4</small><em>Постави music.mp4 до index.html</em></div>
-    <div class="clipSettings">
-     <div class="clipSetting"><label for="clipStart">НАЧАЛО НА ОТКЪСА · СЕКУНДИ</label><input id="clipStart" type="number" min="0" value="0" step="1"></div>
-     <div class="clipSetting"><label>ПРОДЪЛЖИТЕЛНОСТ</label><div class="durationChoices"><button class="durationBtn active" data-seconds="5" onclick="setClipDuration(5)">5 сек</button><button class="durationBtn" data-seconds="10" onclick="setClipDuration(10)">10 сек</button><button class="durationBtn" data-seconds="15" onclick="setClipDuration(15)">15 сек</button></div></div>
-    </div>
-    <div class="musicActions"><button class="primary" id="playClipBtn" onclick="playClip()">▶ Пусни откъса</button><button class="outline" onclick="stopClip()">■ Стоп</button><span class="clipStatus" id="clipStatus">Готов за възпроизвеждане</span></div>
-    <audio id="musicAudio" src="music.mp4" preload="metadata"></audio>
-   </div>
+   <div class="musicStage"><div class="musicCopy"><span class="eyebrow">ЧИСЛОТО НА ВЕЧЕРТА</span><h2>Колко клавиша има едно пиано?</h2></div></div>
+   <div id="startGuessInputs" class="startGuessInputs"></div>
+   <div class="guessActions"><button class="primary" id="calculateGuessBtn" onclick="calculateStartingOrder()">Провери отговорите</button><span id="guessStatus" class="clipStatus" aria-live="polite">Въведете число за всеки отбор.</span></div>
+   <div id="guessResults" class="guessResults hidden" aria-live="polite"></div>
    <div class="firstTeamArea">
-    <div class="teamListHead"><div><span class="eyebrow">HOST CONTROL</span><h3>Кой отговори пръв?</h3></div><span class="chip">Избери победителя</span></div>
-    <p class="hint">След като избереш отбора, останалите ще бъдат подредени на случаен принцип.</p>
+    <div class="teamListHead"><div><span class="eyebrow">ПРЕДИ СТАРТА</span><h3>Кой започва?</h3></div><span class="chip">Останалите — на случаен ред</span></div>
     <div id="firstTeamChoices" class="firstTeamChoices"></div>
-    <div class="startOrderFooter"><div><small>ПРЕДВАРИТЕЛЕН РЕД</small><strong id="orderPreview">Очаква избор на победител</strong></div><button class="primary launchBtn" id="confirmFirstTeam" disabled onclick="confirmFirstTeam()">✦ ЗАПОЧНИ ИГРАТА ✦</button></div>
+    <div class="startOrderFooter"><div><small>РЕД НА ИГРА</small><strong id="orderPreview">Редът ще се покаже тук</strong></div><button class="primary launchBtn" id="confirmFirstTeam" disabled onclick="confirmFirstTeam()">Към таблото</button></div>
    </div>
   </div>
  </section>
 
  <section id="gameScreen" class="screen">
-  <div class="eyebrow">Chapter IV · The game is on</div><h1 id="gameTitle">Fr ❤️’s New Year’s Eve Quiz</h1><p class="subtitle">Избери категория и стойност. Водещият определя кой отбор е реагирал пръв.</p>
+  <div class="eyebrow">НОВОГОДИШНО ТАБЛО</div><h1 id="gameTitle">Новогодишната игра на Fr ❤️</h1>
   <div class="turnBar" id="turnBar"><div class="turnNow"><small>СЕГА Е РЕД НА</small><strong id="turnTeam">—</strong><span id="turnPulse">✦</span></div><div class="turnNext"><small>СЛЕДВАЩИ</small><span id="turnQueue">—</span></div></div><div class="scoreboard" id="scoreboard"></div>
-  <div class="panel"><div class="panelHead"><div><h2>Игрово табло</h2><p>Използваните клетки ще бъдат маркирани автоматично.</p></div><span class="chip" id="remainingBadge">0 въпроса остават</span></div><div class="boardWrap"><div class="board" id="board"></div></div>
+  <div class="panel"><div class="panelHead"><div><h2>Категории и точки</h2></div><span class="chip" id="remainingBadge">0 въпроса остават</span></div><div class="boardWrap"><div class="board" id="board"></div></div>
   </div>
  </section>
 
  <section id="questionScreen" class="screen">
-  <div class="questionTop"><div class="eyebrow">THE QUESTION</div><div class="questionPoints" id="questionMeta"></div></div>
-  <div class="questionPanel panel"><div id="doubleBanner" class="doubleBanner hidden">✦ DOUBLE POINTS ✦</div><div class="questionText" id="questionText"></div><div class="answerText hidden" id="answerText"></div><div class="hint" id="questionNote"></div></div>
+  <div class="questionTop"><div class="eyebrow">ВЪПРОС</div><div class="questionPoints" id="questionMeta"></div></div>
+  <div class="questionPanel panel"><div id="doubleBanner" class="doubleBanner hidden">ДВОЙНИ ТОЧКИ</div><div id="questionImageWrap" class="questionImageWrap hidden"><img id="questionImage" alt="Снимка за въпроса"></div><div id="questionAudioWrap" class="questionAudioWrap hidden"><audio id="questionAudio" preload="metadata"></audio><label class="clipLengthControl" for="questionClipLength">Дължина <select id="questionClipLength"><option value="5">5 сек.</option><option value="10" selected>10 сек.</option><option value="15">15 сек.</option></select></label><button class="primary" id="playQuestionAudioBtn" onclick="playQuestionAudio()">▶ Пусни откъса</button><button class="outline" onclick="stopQuestionAudio()">■ Стоп</button><span id="questionAudioStatus" class="clipStatus"></span><div id="questionYoutubeWrap" class="questionYoutubeWrap hidden"><iframe id="questionYoutubeFrame" title="Официален музикален откъс от YouTube" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div><div class="questionText" id="questionText"></div><div class="answerText hidden" id="answerText"></div><div class="hint" id="questionNote"></div></div>
   <div class="hostDock panel"><div class="hostTop"><div><small>ВОДЕЩ</small><strong id="attemptBadge">Първи опит</strong></div><div class="hostStatus" id="attemptStatus">Избери отбор</div></div>
    <div class="teamPick" id="answerTeams"></div>
    <div class="hostActions"><button class="good" id="correctBtn" onclick="markCorrect()">✓ Вярно</button><button class="danger" id="wrongBtn" onclick="markWrong()">✕ Грешно</button><button class="outline" onclick="revealAnswer()">Разкрий отговора</button><button class="secondary" onclick="backToBoard()">← Табло</button><button class="primary continueBtn hidden" id="continueBtn" onclick="continueAfterQuestion()">Продължи към следващия въпрос →</button></div>
@@ -825,13 +841,13 @@ body:has(#questionScreen.active) main {
  </section>
 
  <section id="resultsScreen" class="screen">
-  <div class="eyebrow">The night belongs to you</div><h1>And the winner is...</h1><p class="subtitle">Една вечер, която ще се помни. Ето го финалното класиране.</p>
+  <div class="eyebrow">31 ДЕКЕМВРИ · ФИНАЛ</div><h1>Победителят на вечерта</h1>
   <div class="panel" style="text-align:center"><div style="font-size:3rem">🏆</div><h2 id="winnerTitle">Поздравления!</h2><div id="winnerList"></div><div class="winnerPodium" id="podium"></div><h2 style="margin-top:18px">Статистика по отбори</h2><div id="teamStats"></div>
-   <div class="actions" style="justify-content:center"><button class="outline" onclick="downloadResults()">↓ Изтегли резултатите</button><button class="primary" onclick="newGame()">✦ Нова игра</button></div>
+   <div class="actions" style="justify-content:center"><button class="outline" onclick="downloadResults()">↓ Изтегли резултатите</button><button class="primary" onclick="newGame()">Нова игра</button></div>
   </div>
  </section>
 </main>
-<footer class="footer">MIDNIGHT ROYALE · A NEW YEAR'S EVE EXPERIENCE · ✧</footer>
+<footer class="footer">FR ❤️ · ЗАЕДНО ДО ПОЛУНОЩ · 2026—2027</footer>
 <div id="toast" class="toast hidden"></div><div id="confetti"></div>
 <script type="application/json" id="questionData">{"formatVersion":1,"eventName":"MIDNIGHT ROYALE · TEST EDITION","questions":[{"id":"test-001","category":"Кино и сериали","points":100,"question":"Как се казва кафенето, в което се срещат героите от „Приятели“?","answer":"Central Perk"},{"id":"test-002","category":"Кино и сериали","points":200,"question":"Какво е второто име на Рос Гелър?","answer":"Юстас"},{"id":"test-003","category":"Кино и сериали","points":300,"question":"В кой град се развива действието на „Приятели“?","answer":"Ню Йорк"},{"id":"test-004","category":"Кино и сериали","points":400,"question":"Как се казва маймуната на Рос?","answer":"Марсел"},{"id":"test-005","category":"Кино и сериали","points":500,"question":"Каква е професията на Чандлър?","answer":"Статистически анализ и преконфигуриране на данни"},{"id":"test-006","category":"Музика","points":100,"question":"Колко струни има стандартната китара?","answer":"Шест"},{"id":"test-007","category":"Музика","points":200,"question":"Коя група изпълнява „Bohemian Rhapsody“?","answer":"Queen"},{"id":"test-008","category":"Музика","points":300,"question":"Кой е известен като Краля на попа?","answer":"Майкъл Джексън"},{"id":"test-009","category":"Музика","points":400,"question":"Коя певица издава албума „1989“?","answer":"Тейлър Суифт"},{"id":"test-010","category":"Музика","points":500,"question":"Кой композитор пише „Лунната соната“?","answer":"Лудвиг ван Бетовен"},{"id":"test-011","category":"Обща култура","points":100,"question":"Колко дни има една високосна година?","answer":"366"},{"id":"test-012","category":"Обща култура","points":200,"question":"Коя е столицата на Австралия?","answer":"Канбера"},{"id":"test-013","category":"Обща култура","points":300,"question":"Коя планета е известна като Червената планета?","answer":"Марс"},{"id":"test-014","category":"Обща култура","points":400,"question":"Кой е най-големият океан?","answer":"Тихият океан"},{"id":"test-015","category":"Обща култура","points":500,"question":"Кой химичен елемент има символ W?","answer":"Волфрам"},{"id":"test-016","category":"Логика","points":100,"question":"Колко месеца имат 28 дни?","answer":"Всичките 12"},{"id":"test-017","category":"Логика","points":200,"question":"Ако изпревариш втория в състезание, на кое място си?","answer":"Втори"},{"id":"test-018","category":"Логика","points":300,"question":"Какво става по-мокро, колкото повече суши?","answer":"Кърпата"},{"id":"test-019","category":"Логика","points":400,"question":"Имаш 3 ябълки и вземеш 2. Колко имаш?","answer":"Две"},{"id":"test-020","category":"Логика","points":500,"question":"Кое число следва: 2, 6, 12, 20, 30, ...?","answer":"42"},{"id":"test-021","category":"България","points":100,"question":"Коя е столицата на България?","answer":"София"},{"id":"test-022","category":"България","points":200,"question":"Кой е най-високият връх в България?","answer":"Мусала"},{"id":"test-023","category":"България","points":300,"question":"Коя река минава през Велико Търново?","answer":"Янтра"},{"id":"test-024","category":"България","points":400,"question":"През коя година България се присъединява към ЕС?","answer":"2007"},{"id":"test-025","category":"България","points":500,"question":"Кой български владетел приема християнството?","answer":"Княз Борис I"}]}</script>
 <script>
@@ -866,7 +882,7 @@ const demoQuestions=[
 ["България",500,"Кой български владетел приема християнството?","Княз Борис I"]
 ];
 const builtInQuestionFile={formatVersion:1,eventName:"MIDNIGHT ROYALE · TEST EDITION",questions:demoQuestions.map((q,i)=>({id:"test-"+String(i+1).padStart(3,"0"),category:q[0],points:q[1],question:q[2],answer:q[3]}))};
-function loadBuiltInQuestionFile(){const source=JSON.parse(document.getElementById("questionData").textContent);state.eventName="Fr ❤️’s New Year’s Eve Quiz";state.questions=source.questions.map((q,i)=>({...q,id:q.id||"question-"+(i+1)}));state.categories=[...new Set(state.questions.map(q=>q.category))];state.pointValues=[...new Set(state.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);state.testPackVersion=3;persist()}
+function loadBuiltInQuestionFile(){const source=JSON.parse(document.getElementById("questionData").textContent);state.eventName="Новогодишната игра на Fr ❤️";state.questions=source.questions.map((q,i)=>({...q,id:q.id||"question-"+(i+1)}));state.categories=[...new Set(state.questions.map(q=>q.category))];state.pointValues=[...new Set(state.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);state.testPackVersion=3;persist()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.add("hidden"),2600)}
 function persist(){try{localStorage.setItem("midnight-royale-v2",JSON.stringify(state))}catch(e){}}
@@ -924,57 +940,35 @@ function beginGame(){
  if(!state.questions.length||!state.categories.length)return toast("JSON базата няма въпроси или категории.");
  let missing=[];state.categories.forEach(c=>state.pointValues.forEach(p=>{if(!state.questions.some(q=>q.category===c&&Number(q.points)===Number(p)))missing.push(c+" · "+p)}));
  if(missing.length&&!confirm("Няма въпроси за "+missing.length+" клетки. Те ще останат празни. Да продължим?"))return;
- state.scores={};state.teams.forEach(t=>state.scores[t.id]=0);state.used=[];state.attempted=[];state.boardChoices={};
+ state.scores={};state.teams.forEach(t=>state.scores[t.id]=0);state.used=[];state.attempted=[];state.boardChoices={};$("guessResults").classList.add("hidden");$("guessStatus").textContent="Въведи по едно число за всеки отбор.";
  state.categories.forEach(c=>state.pointValues.forEach(p=>{let pool=state.questions.filter(q=>q.category===c&&Number(q.points)===Number(p));if(pool.length){let q=pool[Math.floor(Math.random()*pool.length)];state.boardChoices[c+"::"+p]=q.id}}));
  let available=Object.values(state.boardChoices);let doubleCount=available.length>=3?(Math.random()<.5?2:3):Math.min(available.length,2);
  state.doubleQuestions=available.slice().sort(()=>Math.random()-.5).slice(0,doubleCount);
- state.turnOrder=[];state.turnIndex=0;state.teamStats={};state.teams.forEach(t=>state.teamStats[t.id]={correct:0,stolen:0,wrong:0,attempts:0});
+ state.turnOrder=[];state.turnIndex=0;state.startGuesses={};state.closestTeamIds=[];state.previewOrder=null;state.selectedFirstTeam=null;state.teamStats={};state.teams.forEach(t=>state.teamStats[t.id]={correct:0,stolen:0,wrong:0,attempts:0});
  state.finalDone=false;state.selectedFirstTeam=null;state.previewOrder=null;persist();
  renderFirstTeamChoices();show("turnSelectScreen",2);
 }
-let clipSeconds=5,clipStopTimer=null;
-function setClipDuration(seconds){
- clipSeconds=seconds;
- document.querySelectorAll(".durationBtn").forEach(b=>b.classList.toggle("active",Number(b.dataset.seconds)===seconds));
- $("clipStatus").textContent="Откъсът ще продължи "+seconds+" секунди.";
-}
 function renderFirstTeamChoices(){
- $("firstTeamChoices").innerHTML=state.teams.map((t,i)=>`<button class="firstTeamChoice ${state.selectedFirstTeam===t.id?"selected":""}" onclick="selectFirstTeam('${t.id}')"><span class="firstChoiceNo">${String(i+1).padStart(2,"0")}</span><span><b>${esc(t.name)}</b><small>${(t.participants||[]).map(esc).join(" · ")||"Без посочени участници"}</small></span><span class="firstChoiceCheck">${state.selectedFirstTeam===t.id?"✓":"○"}</span></button>`).join("");
+ const guesses=state.startGuesses||{};$("startGuessInputs").innerHTML=state.teams.map((t,i)=>`<label class="startGuessCard"><strong>${String(i+1).padStart(2,"0")} · ${esc(t.name)}</strong><input id="guess-${t.id}" type="number" step="1" min="0" inputmode="numeric" placeholder="Число" value="${guesses[t.id]??""}" aria-label="Предположение на ${esc(t.name)}"></label>`).join("");
+ const tied=state.closestTeamIds||[];$("firstTeamChoices").innerHTML=tied.length>1?tied.map((id,i)=>{const t=state.teams.find(x=>x.id===id);return t?`<button class="firstTeamChoice ${state.selectedFirstTeam===id?"selected":""}" onclick="selectFirstTeam('${id}')"><span class="firstChoiceNo">${String(i+1).padStart(2,"0")}</span><span><b>${esc(t.name)}</b><small>Равен най-близък резултат</small></span><span class="firstChoiceCheck">${state.selectedFirstTeam===id?"✓":"○"}</span></button>`:""}).join(""):"";
  $("confirmFirstTeam").disabled=!state.selectedFirstTeam;
- let first=state.teams.find(t=>t.id===state.selectedFirstTeam);
- if(first){
-  let rest=state.teams.filter(t=>t.id!==first.id).slice().sort(()=>Math.random()-.5);
-  $("orderPreview").textContent=[first.name,...rest.map(t=>t.name)].join("  →  ");
- }else $("orderPreview").textContent="Очаква избор на победител";
+ const order=(state.previewOrder||[]).map(id=>state.teams.find(t=>t.id===id)?.name).filter(Boolean);$("orderPreview").textContent=order.length?order.join("  →  "):tied.length>1?"Избери кой от равните започва":"Изчисли предположенията";
 }
-function selectFirstTeam(id){state.selectedFirstTeam=id;state.previewOrder=[id,...state.teams.filter(t=>t.id!==id).map(t=>t.id).sort(()=>Math.random()-.5)];renderFirstTeamChoices();sound("correct")}
+function calculateStartingOrder(){
+ const guesses={};for(const team of state.teams){const input=$("guess-"+team.id),value=input?input.valueAsNumber:NaN;if(!Number.isFinite(value)||value<0)return toast("Въведи цяло неотрицателно число за всеки отбор.");if(!Number.isInteger(value))return toast("Въведи цели числа за всички отбори.");guesses[team.id]=value}
+ const answer=88,distances=state.teams.map(t=>({id:t.id,name:t.name,guess:guesses[t.id],distance:Math.abs(guesses[t.id]-answer)})),best=Math.min(...distances.map(x=>x.distance));state.startGuesses=guesses;state.closestTeamIds=distances.filter(x=>x.distance===best).map(x=>x.id);state.selectedFirstTeam=state.closestTeamIds.length===1?state.closestTeamIds[0]:null;
+ const winner=state.teams.find(t=>t.id===state.selectedFirstTeam);state.previewOrder=winner?[winner.id,...state.teams.filter(t=>t.id!==winner.id).map(t=>t.id).sort(()=>Math.random()-.5)]:null;
+ $("guessResults").classList.remove("hidden");$("guessResults").innerHTML='<strong>Верният отговор: 88 клавиша.</strong><br>'+distances.map(x=>esc(x.name)+': '+x.guess+' · разлика '+x.distance).join('<br>');$("guessStatus").textContent=winner?winner.name+" е най-близо и започва първи.":"Има равенство за първото място. Избери кой отбор започва.";renderFirstTeamChoices();sound("correct");
+}
+function selectFirstTeam(id){if(!(state.closestTeamIds||[]).includes(id))return;state.selectedFirstTeam=id;state.previewOrder=[id,...state.teams.filter(t=>t.id!==id).map(t=>t.id).sort(()=>Math.random()-.5)];renderFirstTeamChoices();sound("correct")}
 function confirmFirstTeam(){
- if(!state.selectedFirstTeam)return toast("Избери отбора, който е отговорил пръв.");
- const winner=state.selectedFirstTeam;
- const rest=state.previewOrder?.[0]===winner?state.previewOrder.slice(1):state.teams.filter(t=>t.id!==winner).map(t=>t.id).sort(()=>Math.random()-.5);
+ if(!state.selectedFirstTeam)return toast("Първо изчисли предположенията и реши евентуалното равенство.");
+ const winner=state.selectedFirstTeam,rest=state.previewOrder?.[0]===winner?state.previewOrder.slice(1):state.teams.filter(t=>t.id!==winner).map(t=>t.id).sort(()=>Math.random()-.5);
  state.turnOrder=[winner,...rest];state.turnIndex=0;persist();sound("win");goGame();toast("Първи започва "+state.teams.find(t=>t.id===winner).name+"!");
 }
-function stopClip(){
- if(clipStopTimer){clearTimeout(clipStopTimer);clipStopTimer=null}
- const audio=$("musicAudio");if(audio){audio.pause()}
- $("clipStatus").textContent="Възпроизвеждането е спряно.";
- $("playClipBtn").textContent="▶ Пусни откъса";
-}
-function playClip(){
- const audio=$("musicAudio");
- if(!audio.currentSrc)return toast("Не е намерен music.mp4. Постави файла до index.html и презареди играта.");
- const start=Math.max(0,Number($("clipStart").value)||0);
- if(clipStopTimer){clearTimeout(clipStopTimer);clipStopTimer=null}
- try{
-  audio.pause();
-  const begin=()=>{audio.currentTime=Math.min(start,Math.max(0,(audio.duration||start)-.05));audio.play().then(()=>{
-   $("clipStatus").textContent="♫ Възпроизвежда се · "+clipSeconds+" сек.";
-   $("playClipBtn").textContent="↻ Пусни отново";
-   clipStopTimer=setTimeout(()=>{stopClip();$("clipStatus").textContent="Откъсът приключи · можеш да го повториш.";},clipSeconds*1000);
-  }).catch(()=>toast("Браузърът не успя да пусне аудиото."))};
-  if(audio.readyState>=1)begin();else{audio.addEventListener("loadedmetadata",begin,{once:true});audio.load()}
- }catch(e){toast("Неуспешно зареждане на аудио файла.")}
-}
+let questionAudioTimer=null;
+function stopQuestionAudio(){if(questionAudioTimer){clearTimeout(questionAudioTimer);questionAudioTimer=null}const audio=$("questionAudio");if(audio)audio.pause();const frame=$("questionYoutubeFrame");if(frame){frame.src="about:blank";$("questionYoutubeWrap").classList.add("hidden")}if($("questionAudioStatus"))$("questionAudioStatus").textContent="Откъсът е спрян."}
+function playQuestionAudio(){const q=state.current,audio=$("questionAudio"),youtubeWrap=$("questionYoutubeWrap"),frame=$("questionYoutubeFrame");if(!q||(!q.audio&&!q.youtubeId))return toast("За този въпрос още няма зададен аудио източник.");if(questionAudioTimer){clearTimeout(questionAudioTimer);questionAudioTimer=null}audio.pause();const start=Math.max(0,Number(q.clipStart)||0),duration=Number($("questionClipLength").value)||10;if(q.youtubeId){youtubeWrap.classList.remove("hidden");const end=start+duration;frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(q.youtubeId)+"?autoplay=1&controls=0&playsinline=1&rel=0&start="+start+"&end="+end;$("questionAudioStatus").textContent="♫ Откъсът се възпроизвежда · "+duration+" сек.";$("playQuestionAudioBtn").textContent="↻ Пусни отново";questionAudioTimer=setTimeout(()=>{stopQuestionAudio();$("questionAudioStatus").textContent="Откъсът приключи · можеш да го повториш."},duration*1000);return}frame.src="about:blank";youtubeWrap.classList.add("hidden");audio.src=q.audio;const begin=()=>{audio.currentTime=Math.min(start,Math.max(0,(audio.duration||start)-.05));audio.play().then(()=>{$("questionAudioStatus").textContent="♫ Откъсът се възпроизвежда · "+duration+" сек.";$("playQuestionAudioBtn").textContent="↻ Пусни отново";questionAudioTimer=setTimeout(()=>{stopQuestionAudio();$("questionAudioStatus").textContent="Откъсът приключи · можеш да го повториш."},duration*1000)}).catch(()=>$("questionAudioStatus").textContent="Браузърът не успя да пусне аудиото.")};if(audio.readyState>=1)begin();else{audio.addEventListener("loadedmetadata",begin,{once:true});audio.load()}}
 function renderGame(){
  $("gameTitle").textContent=state.eventName;
  $("scoreboard").innerHTML=state.teams.map(t=>`<div class="scoreCard ${state.lastScoreGain?.teamId===t.id?"scoreGain":""}"><small>${esc(t.name)}</small><b class="${state.lastScoreGain?.teamId===t.id?"scoreNumberGain":""}">${state.scores[t.id]||0}</b><small>ТОЧКИ</small>${state.lastScoreGain?.teamId===t.id?`<em class="scoreDelta">+${state.lastScoreGain.points}</em>`:""}</div>`).join("");
@@ -994,6 +988,8 @@ function openQuestion(id){
  state.current=q;if(!state.used.includes(id))state.used.push(id);state.current.isDouble=state.doubleQuestions.includes(id);state.attempted=[];state.selectedTeam=activeTurnId();
  $("questionMeta").textContent=q.category.toUpperCase()+" · "+q.points+" ТОЧКИ";
  $("doubleBanner").classList.add("hidden");$("doubleBanner").classList.remove("doubleReveal");
+ const imageWrap=$("questionImageWrap");imageWrap.classList.add("hidden");if(q.image){imageWrap.innerHTML='<img id="questionImage" alt="Снимка за въпроса">';const image=$("questionImage");image.onload=()=>imageWrap.classList.remove("hidden");image.onerror=()=>{imageWrap.innerHTML='<div class="imageFallback">Снимката не е намерена.<br>Провери пътя в JSON полето <b>image</b>.</div>';imageWrap.classList.remove("hidden")};image.src=q.image}else imageWrap.innerHTML='<img id="questionImage" alt="Снимка за въпроса">';
+ stopQuestionAudio();const audioWrap=$("questionAudioWrap"),audio=$("questionAudio"),youtubeWrap=$("questionYoutubeWrap");audioWrap.classList.toggle("hidden",!q.audio&&!q.youtubeId);youtubeWrap.classList.add("hidden");audio.removeAttribute("src");audio.load();$("playQuestionAudioBtn").textContent="▶ Пусни откъса";$("questionAudioStatus").textContent=q.audio||q.youtubeId?"Пусни откъса; можеш да го повториш.":"";if(q.audio)audio.src=q.audio;const clipLength=$("questionClipLength");if(clipLength)clipLength.value="10";
  $("questionText").textContent=q.question;$("questionText").style.opacity="0";$("questionText").style.transform="translateY(12px)";
  $("answerText").innerHTML='<span class="answerLabel">ПРАВИЛЕН ОТГОВОР</span><strong>'+esc(q.answer)+'</strong>';$("answerText").classList.add("hidden");$("continueBtn").classList.add("hidden");$("continueBtn").disabled=false;$("continueBtn").textContent="Продължи към следващия въпрос →";$("continueBtn").classList.remove("continueReady");$("questionNote").textContent=q.explanation||"";state.questionResolved=false;
  $("attemptStatus").textContent="Първи отговор: "+(state.teams.find(t=>t.id===state.selectedTeam)?.name||"—");
@@ -1034,6 +1030,7 @@ function markWrong(){
  }
 }
 function continueAfterQuestion(){
+ stopQuestionAudio();
  if(!state.current)return;
  if(!state.used.includes(state.current.id))state.used.push(state.current.id);
  state.turnIndex=(state.turnIndex+1)%Math.max(1,state.turnOrder.length);persist();
@@ -1048,7 +1045,7 @@ function finishQuestion(msg){continueAfterQuestion()}
 function renderResults(){
  sound("win");
  let ranked=[...state.teams].sort((a,b)=>(state.scores[b.id]||0)-(state.scores[a.id]||0));
- $("winnerTitle").textContent=ranked.length?ranked[0].name+" печели Fr ❤️’s New Year’s Eve Quiz!":"Играта приключи";$("winnerTitle").classList.add("winnerReveal");
+ $("winnerTitle").textContent=ranked.length?ranked[0].name+" печели Новогодишната игра на Fr ❤️!":"Играта приключи";$("winnerTitle").classList.add("winnerReveal");
  $("winnerList").innerHTML=ranked.map((t,i)=>`<div class="teamEntry"><span><b>${i+1}. ${esc(t.name)}</b></span><strong style="color:var(--gold2)">${state.scores[t.id]||0} т.</strong></div>`).join("");
  let order=[ranked[1],ranked[0],ranked[2]],classes=["second","first","third"],medals=["🥈","🥇","🥉"];
  $("podium").innerHTML=order.map((t,i)=>t?`<div class="pod ${classes[i]}"><div class="medal">${medals[i]}</div><b>${i===0?2:i===1?1:3}</b><div class="podName">${esc(t.name)}</div><div>${state.scores[t.id]||0} т.</div></div>`:"").join("");
@@ -1060,17 +1057,20 @@ function newGame(){
  state.scores={};state.used=[];state.attempted=[];state.teamStats={};state.teams.forEach(t=>state.teamStats[t.id]={correct:0,stolen:0,wrong:0,attempts:0});state.lastScoreGain=null;state.current=null;state.boardChoices={};state.categories.forEach(c=>state.pointValues.forEach(p=>{let pool=state.questions.filter(q=>q.category===c&&q.points===p);if(pool.length)state.boardChoices[c+"::"+p]=pool[Math.floor(Math.random()*pool.length)].id}));
  let avail=Object.values(state.boardChoices),dc=avail.length>=3?(Math.random()<.5?2:3):Math.min(avail.length,2);state.doubleQuestions=avail.slice().sort(()=>Math.random()-.5).slice(0,dc);state.selectedFirstTeam=null;state.previewOrder=null;state.turnOrder=[];persist();renderFirstTeamChoices();show("turnSelectScreen",2);
 }
-function templateObject(){return {formatVersion:1,eventName:"MIDNIGHT ROYALE",pointValues:[100,200,300,400,500],categories:["Кино и сериали","Музика","Обща култура"],questions:[{id:"film-001",category:"Кино и сериали",points:100,question:"Как се казва кафенето, в което се срещат героите от „Приятели“?",answer:"Central Perk",explanation:"Кафенето е едно от основните места в сериала."},{id:"music-001",category:"Музика",points:200,question:"Коя група изпълнява „Bohemian Rhapsody“?",answer:"Queen"},{id:"culture-001",category:"Обща култура",points:300,question:"Коя е столицата на Австралия?",answer:"Канбера"}]}}
-function downloadTemplate(){downloadFile("midnight-royale-question-template.json",JSON.stringify(templateObject(),null,2));toast("JSON шаблонът е изтеглен.")}
 function exportJSON(){let data={formatVersion:1,eventName:state.eventName,pointValues:state.pointValues,categories:state.categories,questions:state.questions};downloadFile("midnight-royale-questions.json",JSON.stringify(data,null,2));toast("Базата с въпроси е експортирана.")}
 function downloadFile(name,data){let blob=new Blob([data],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function importJSON(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let data=JSON.parse(reader.result);let errors=validateJSON(data);if(errors.length){$("importStatus").innerHTML="<b>Файлът не е зареден:</b><br>"+errors.map(esc).join("<br>");return}
- let cats=Array.isArray(data.categories)&&data.categories.length?data.categories:[...new Set(data.questions.map(q=>String(q.category||"").trim()).filter(Boolean))];
- state.eventName=data.eventName||state.eventName;state.categories=[...new Set(cats)];state.pointValues=[...new Set(data.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);state.questions=data.questions.map((q,i)=>({id:String(q.id||"import-"+Date.now()+"-"+i),category:String(q.category).trim(),points:Number(q.points),question:q.question,answer:q.answer,explanation:q.explanation||""}));state.doubleQuestions=[];persist();renderSetup();$("importStatus").innerHTML="✓ Успешен импорт: <b>"+state.questions.length+" въпроса</b>, "+state.categories.length+" автоматично заредени категории. Точките са заредени от JSON файла.";toast("JSON базата е заредена.")}catch(err){$("importStatus").textContent="JSON файлът не може да бъде прочетен. Провери синтаксиса."}};reader.readAsText(file);e.target.value=""}
-function validateJSON(d){let e=[];if(!d||typeof d!=="object")return["Коренът трябва да бъде JSON обект."];if(!Array.isArray(d.questions)||!d.questions.length)e.push("questions трябва да е непразен масив.");if(e.length)return e;let cats=Array.isArray(d.categories)&&d.categories.length?d.categories:[...new Set(d.questions.map(q=>String(q.category||"").trim()).filter(Boolean))];if(!cats.length)e.push("Не са открити категории във файла.");d.questions.forEach((q,i)=>{let n=i+1;if(!q.category)e.push("Въпрос "+n+": липсва category.");if(!cats.includes(q.category))e.push("Въпрос "+n+": категорията не е в categories.");if(!Number.isFinite(Number(q.points))||Number(q.points)<=0)e.push("Въпрос "+n+": points трябва да е положително число.");if(typeof q.question!=="string"||!q.question.trim())e.push("Въпрос "+n+": липсва question.");if(typeof q.answer!=="string"||!q.answer.trim())e.push("Въпрос "+n+": липсва answer.")});return e.slice(0,12)}
-function loadDemo(){if(!confirm("Да заменя текущата база с вградения тестов JSON?"))return;loadBuiltInQuestionFile();renderSetup();$("importStatus").textContent="Зареден е тестовият JSON: 25 въпроса в 5 категории. Категориите са извлечени от самия файл.";toast("Тестовият JSON е зареден.")}
+function importJSON(e){const file=e.target.files&&e.target.files[0];if(!file)return;const status=$("importStatus");status.className="packStatus";status.textContent="Зареждам "+file.name+"…";const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const errors=validateJSON(data);if(errors.length){status.className="packStatus error";status.innerHTML="<b>Файлът не е зареден:</b><br>"+errors.map(esc).join("<br>");return}
+ const questions=data.questions.map((q,i)=>({id:String(q.id||"import-"+(Date.now())+"-"+i),category:String(q.category).trim(),points:Number(q.points),question:q.question.trim(),answer:q.answer.trim(),explanation:typeof q.explanation==="string"?q.explanation:"",image:typeof q.image==="string"?q.image.trim():"",audio:typeof q.audio==="string"?q.audio.trim():"",youtubeId:typeof q.youtubeId==="string"?q.youtubeId.trim():"",clipStart:Number(q.clipStart)||0,clipDuration:Number(q.clipDuration)||10}));
+ const cats=Array.isArray(data.categories)&&data.categories.length?data.categories.map(c=>String(c).trim()):[...new Set(questions.map(q=>q.category))];
+ state.eventName=data.eventName||state.eventName;state.categories=cats;state.pointValues=[...new Set(questions.map(q=>q.points))].sort((a,b)=>a-b);state.questions=questions;state.doubleQuestions=[];state.used=[];state.boardChoices={};state.questionPackName=file.name;persist();renderTeams();
+ $("questionPackBadge").textContent=file.name;status.className="packStatus success";status.innerHTML="✓ Зареден пакет <b>"+esc(file.name)+"</b>: "+questions.length+" въпроса, "+cats.length+" категории и "+state.pointValues.length+" стойности на точките. При стартиране на играта таблото ще се изгради от този пакет.";toast("JSON пакетът е зареден.");
+ }catch(err){console.error("Грешка при зареждане на JSON пакет:",err);status.className="packStatus error";status.textContent="Грешка при зареждането: "+(err&&err.message?err.message:"неизвестна грешка")+". Текущият пакет не е променен."}finally{e.target.value=""}};reader.onerror=()=>{status.className="packStatus error";status.textContent="Браузърът не успя да прочете избрания файл.";e.target.value=""};reader.readAsText(file,"UTF-8")}
+function validateJSON(d){const errors=[];if(!d||typeof d!=="object"||Array.isArray(d))return["Коренът трябва да бъде JSON обект."];if(!Array.isArray(d.questions)||!d.questions.length)return["questions трябва да е непразен масив."];
+ const listed=Array.isArray(d.categories)&&d.categories.length?d.categories.map(c=>String(c).trim()):null;const cats=listed||[...new Set(d.questions.map(q=>String(q&&q.category||"").trim()).filter(Boolean))];if(!cats.length)errors.push("Не са открити категории във файла.");if(listed&&cats.some(c=>!c))errors.push("categories съдържа празно име.");const ids=new Set();
+ d.questions.forEach((q,i)=>{const n=i+1;if(!q||typeof q!=="object"){errors.push("Въпрос "+n+": трябва да е JSON обект.");return}const cat=String(q.category||"").trim();if(!cat)errors.push("Въпрос "+n+": липсва category.");else if(!cats.includes(cat))errors.push("Въпрос "+n+": категорията „"+cat+"“ липсва в categories.");if(!Number.isFinite(Number(q.points))||Number(q.points)<=0)errors.push("Въпрос "+n+": points трябва да е положително число.");if(typeof q.question!=="string"||!q.question.trim())errors.push("Въпрос "+n+": липсва question.");if(typeof q.answer!=="string"||!q.answer.trim())errors.push("Въпрос "+n+": липсва answer.");if(q.image!=null&&typeof q.image!=="string")errors.push("Въпрос "+n+": image трябва да е път до снимка като текст.");if(q.audio!=null&&typeof q.audio!=="string")errors.push("Въпрос "+n+": audio трябва да е път до аудио файл като текст.");if(q.youtubeId!=null&&typeof q.youtubeId!=="string")errors.push("Въпрос "+n+": youtubeId трябва да е текстов идентификатор.");if((q.audio||q.youtubeId)&&(!Number.isFinite(Number(q.clipStart||0))||Number(q.clipStart||0)<0))errors.push("Въпрос "+n+": clipStart трябва да е 0 или повече секунди.");if((q.audio||q.youtubeId)&&q.clipDuration!=null&&(!Number.isFinite(Number(q.clipDuration))||Number(q.clipDuration)<=0))errors.push("Въпрос "+n+": clipDuration трябва да е положителен брой секунди.");if(cat==="Български известни личности"&&!(typeof q.image==="string"&&q.image.trim()))errors.push("Въпрос "+n+": категория „Български известни личности“ изисква image.");if(q.id!=null){const id=String(q.id).trim();if(!id)errors.push("Въпрос "+n+": id не може да е празно.");else if(ids.has(id))errors.push("Дублирано id: "+id+".");else ids.add(id)}});return errors.slice(0,12)}
+function loadDemo(){if(!confirm("Да заменя текущата база с вградения тестов JSON?"))return;loadBuiltInQuestionFile();state.questionPackName="Вграден тестов пакет";persist();renderSetup();$("questionPackBadge").textContent=state.questionPackName;$("importStatus").textContent="Зареден е тестовият JSON: 25 въпроса в 5 категории. Категориите са извлечени от самия файл.";toast("Тестовият JSON е зареден.")}
 let soundEnabled=true,audioCtx=null;
-function toggleSound(){soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"♫ SOUND ON":"♫ SOUND OFF";if(soundEnabled)sound("tap")}
+function toggleSound(){soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"♫ ЗВУК ВКЛ":"♫ ЗВУК ИЗКЛ";if(soundEnabled)sound("tap")}
 function sound(kind="tap"){
  if(!soundEnabled)return;
  try{
@@ -1082,19 +1082,14 @@ function sound(kind="tap"){
  }catch(e){}
 }
 function fireConfetti(){let root=$("confetti");root.innerHTML="";for(let i=0;i<110;i++){let p=document.createElement("i");p.className="confettiPiece";p.style.left=Math.random()*100+"%";p.style.setProperty("--drift",(Math.random()*240-120)+"px");p.style.animationDelay=Math.random()*1.8+"s";p.style.background=["#f8e6ae","#d8b15c","#fff","#9db9e2","#d49a6a"][i%5];root.appendChild(p)}setTimeout(()=>root.innerHTML="",6500)}
-// Subtle animated night sky with occasional fireworks.
-const canvas=$("sky"),ctx=canvas.getContext("2d");let W,H,stars=[],bursts=[];
-function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";stars=Array.from({length:85},()=>({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.3+.3,a:Math.random()*.6+.15}))}
-function burst(){let x=Math.random()*W,y=(.12+Math.random()*.42)*H,colors=["#f8df9c","#d8b15c","#c5d7f4","#e9a978"];let color=colors[Math.floor(Math.random()*colors.length)];bursts.push({x,y,age:0,parts:Array.from({length:34},()=>({a:Math.random()*Math.PI*2,s:(1+Math.random()*3)*devicePixelRatio})) ,color})}
-function drawSky(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{ctx.globalAlpha=s.a*(.7+.3*Math.sin(Date.now()/900+s.x));ctx.fillStyle="#f8e6ae";ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
- if(Math.random()<.012&&bursts.length<3)burst();bursts=bursts.filter(b=>b.age<65);bursts.forEach(b=>{b.age++;b.parts.forEach(p=>{let dist=p.s*b.age*.55,alpha=1-b.age/65;ctx.globalAlpha=alpha;ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(b.x+Math.cos(p.a)*dist,b.y+Math.sin(p.a)*dist+b.age*.25,1.4*devicePixelRatio,0,Math.PI*2);ctx.fill()})});ctx.globalAlpha=1;requestAnimationFrame(drawSky)}
-addEventListener("resize",resize);resize();drawSky();
 try { const saved = localStorage.getItem("midnight-royale-v2"); if (saved) state = {...state, ...JSON.parse(saved)}; if (!state.testPackVersion) loadBuiltInQuestionFile(); } catch (e) { loadBuiltInQuestionFile(); }
-state.eventName="Fr ❤️’s New Year’s Eve Quiz";
+ state.eventName="Новогодишната игра на Fr ❤️";
 state.pointValues=[...new Set(state.questions.map(q=>Number(q.points)).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);
 state.teams=state.teams.map(t=>({...t,participants:Array.isArray(t.participants)?t.participants:[]}));
 renderTeams();
-$("musicAudio").addEventListener("error",()=>{$("clipStatus").textContent="Не е намерен music.mp4 · постави файла до index.html.";});
+$("questionPackBadge").textContent=state.questionPackName||"Вграден тестов пакет";
 </script>
 </body>
 </html>
+
+
