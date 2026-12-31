@@ -1,244 +1,249 @@
-﻿{
-    "formatVersion":  1,
-    "eventName":  "MIDNIGHT ROYALE · TEST EDITION",
-    "questions":  [
-                      {
-                          "id":  "test-001",
-                          "category":  "Компанията",
-                          "points":  100,
-                          "question":  "Колко члена има групата ни в Messenger?",
-                          "answer":  "10"
-                      },
-                      {
-                          "id":  "test-002",
-                          "category":  "Компанията",
-                          "points":  200,
-                          "question":  "Колко висшисти има в компанията?",
-                          "answer":  "5"
-                      },
-                      {
-                          "id":  "test-003",
-                          "category":  "Компанията",
-                          "points":  300,
-                          "question":  "Кой е създател на групата в Messenger?",
-                          "answer":  "Мерка"
-                      },
-                      {
-                          "id":  "test-004",
-                          "category":  "Компанията",
-                          "points":  400,
-                          "question":  "Какво подарихме на Монката за 26ия му рожден ден?",
-                          "answer":  "Уред за Пица на Ариете + слънчеви очила"
-                      },
-                      {
-                          "id":  "test-005",
-                          "category":  "Компанията",
-                          "points":  500,
-                          "question":  "Как се казва селото, в което е къщата, където ходихме през 2025 година?",
-                          "answer":  "село Реселец"
-                      },
-                      {
-                          "id":  "test-011",
-                          "category":  "Разград",
-                          "points":  100,
-                          "question":  "Как се е казвал древният римски град, чиито останки се намират край днешен Разград?",
-                          "answer":  "Абритус"
-                      },
-                      {
-                          "id":  "test-012",
-                          "category":  "Разград",
-                          "points":  200,
-                          "question":  "Кое е заведението, което се намира на „тоалетните“?",
-                          "answer":  "N-Joy"
-                      },
-                      {
-                          "id":  "test-013",
-                          "category":  "Разград",
-                          "points":  300,
-                          "question":  "Как се казва собственикът на SOHO bar\u0026dinner?",
-                          "answer":  "Мариян"
-                      },
-                      {
-                          "id":  "test-014",
-                          "category":  "Разград",
-                          "points":  400,
-                          "question":  "Какво е разстоянието в километри от табелата, обозначаваща края на Разград, до отбивката за местността „Пчелина“? Допустимо отклонение: ±250 метра.",
-                          "answer":  "4,96км (Диапазон на верни отговори - 4,71км - 5,21км)"
-                      },
-                      {
-                          "id":  "test-015",
-                          "category":  "Разград",
-                          "points":  500,
-                          "question":  "Колко общо населени места има на територията на област Разград? Допустимо отклонение: ±5 населени места.",
-                          "answer":  "103"
-                      },
-                      {
-                          "id":  "test-016",
-                          "category":  "Логика",
-                          "points":  100,
-                          "question":  "Двама души играят по 4 часа шах... по колко часа е играл всеки?",
-                          "answer":  "4 часа"
-                      },
-                      {
-                          "id":  "test-017",
-                          "category":  "Логика",
-                          "points":  200,
-                          "question":  "Колко пъти за 24 часа стрелките на аналогов часовник се припокриват?",
-                          "answer":  "22 пъти"
-                      },
-                      {
-                          "id":  "test-018",
-                          "category":  "Логика",
-                          "points":  300,
-                          "question":  "Имаш две монети, които общо правят 30 стотинки. Едната от тях не е 10 стотинки. Какви са монетите?",
-                          "answer":  "20 и 10 стотинки. Едната не е 10 стотинки — другата е."
-                      },
-                      {
-                          "id":  "test-019",
-                          "category":  "Логика",
-                          "points":  400,
-                          "question":  "Един баща е на 45 години, а синът му е на 15. След колко години бащата ще бъде точно два пъти по-възрастен от сина си?",
-                          "answer":  "След 15 години"
-                      },
-                      {
-                          "id":  "test-020",
-                          "category":  "Логика",
-                          "points":  500,
-                          "question":  "Кое число идва следващо в редицата?\n\n1, 11, 21, 1211, 111221, ",
-                          "answer":  "312211"
-                      },
-                      {
-                          "id":  "test-021",
-                          "category":  "Под Прикритие",
-                          "points":  100,
-                          "question":  "Какъв е прякорът на Росен Гацов?",
-                          "answer":  "Куката"
-                      },
-                      {
-                          "id":  "test-022",
-                          "category":  "Под Прикритие",
-                          "points":  200,
-                          "question":  "Кой актьор играе Емил Попов?",
-                          "answer":  "Владимир Пенев."
-                      },
-                      {
-                          "id":  "test-023",
-                          "category":  "Под Прикритие",
-                          "points":  300,
-                          "question":  "Как се казва заведението на Джаро?",
-                          "answer":  "Планет"
-                      },
-                      {
-                          "id":  "test-024",
-                          "category":  "Под Прикритие",
-                          "points":  400,
-                          "question":  "Как се казва полицайят, който доносничи на Джаро и е изигран от Деян Донков?",
-                          "answer":  "Васил Николов"
-                      },
-                      {
-                          "id":  "test-025",
-                          "category":  "Под Прикритие",
-                          "points":  500,
-                          "question":  "Как се казва четвъртият полицай от старата група на Попов, Джаро и Миронов?",
-                          "answer":  "Константин „Стенли“ Стелянов"
-                      },
-                      {
-                          "id":  "music-100",
-                          "question":  "Чуй откъса. Назови песента и изпълнителя.",
-                          "answer":  "„Аз искам“ — Революция Z",
-                          "category":  "Музика",
-                          "clipStart":  0,
-                          "clipDuration":  12,
-                          "points":  100,
-                          "audio":  "assets/music/revolyutsiya-z-az-iskam.mp3"
-                      },
-                      {
-                          "id":  "music-200",
-                          "question":  "Чуй откъса. Назови песента и изпълнителя.",
-                          "answer":  "„Две следи“ — D2",
-                          "category":  "Музика",
-                          "clipStart":  0,
-                          "clipDuration":  12,
-                          "points":  200,
-                          "audio":  "assets/music/d2-dve-sledi.mp3"
-                      },
-                      {
-                          "id":  "music-300",
-                          "question":  "Чуй откъса. Назови песента и изпълнителя.",
-                          "answer":  "„Единствени“ — Слави Трифонов и Софи Маринова",
-                          "category":  "Музика",
-                          "clipStart":  0,
-                          "clipDuration":  12,
-                          "points":  300,
-                          "audio":  "assets/music/slavi-trifonov-sofi-marinova-edinstveni.mp3"
-                      },
-                      {
-                          "id":  "music-400",
-                          "question":  "Чуй откъса. Назови песента и изпълнителя.",
-                          "answer":  "„Дяволско желание“ — Преслава",
-                          "category":  "Музика",
-                          "clipStart":  0,
-                          "clipDuration":  12,
-                          "points":  400,
-                          "audio":  "assets/music/preslava-dyavolsko-zhelanie.mp3"
-                      },
-                      {
-                          "id":  "music-500",
-                          "question":  "Чуй откъса. Назови песента и изпълнителя.",
-                          "answer":  "„За тебе хората говорят“ — Тони Димитрова",
-                          "category":  "Музика",
-                          "clipStart":  0,
-                          "clipDuration":  12,
-                          "points":  500,
-                          "audio":  "assets/music/toni-dimitrova-za-tebe-horata-govoryat.mp3"
-                      },
-                      {
-                          "id":  "celeb-100",
-                          "answer":  "Никола Цолов",
-                          "question":  "Коя известна личност е на снимката?",
-                          "points":  100,
-                          "category":  "Български известни личности",
-                          "image":  "assets/questions/celebrities/nikola-tsolov.jpg"
-                      },
-                      {
-                          "id":  "celeb-200",
-                          "answer":  "Ая Минкова",
-                          "question":  "Коя известна личност е на снимката?",
-                          "points":  200,
-                          "category":  "Български известни личности",
-                          "image":  "assets/questions/celebrities/aya-minkova.png"
-                      },
-                      {
-                          "id":  "celeb-300",
-                          "answer":  "Цветана Манева",
-                          "question":  "Коя известна личност е на снимката?",
-                          "points":  300,
-                          "category":  "Български известни личности",
-                          "image":  "assets/questions/celebrities/tsvetana-maneva.png"
-                      },
-                      {
-                          "id":  "celeb-400",
-                          "answer":  "Джон Атанасов",
-                          "question":  "Коя известна личност е на снимката?",
-                          "points":  400,
-                          "category":  "Български известни личности",
-                          "image":  "assets/questions/celebrities/john-atanasoff.jpg"
-                      },
-                      {
-                          "id":  "celeb-500",
-                          "answer":  "Елисавета Багряна",
-                          "question":  "Коя известна личност е на снимката?",
-                          "points":  500,
-                          "category":  "Български известни личности",
-                          "image":  "assets/questions/celebrities/elisaveta-bagryana.jpg"
-                      }
-                  ],
-    "categories":  [
-                       "Български известни личности",
-                       "Компанията",
-                       "Музика",
-                       "Разград",
-                       "Логика",
-                       "Под Прикритие"
-                   ]
+{
+  "formatVersion": 1,
+  "eventName": "MIDNIGHT ROYALE · TEST EDITION",
+  "questions": [
+    {
+      "id": "test-001",
+      "category": "Компанията",
+      "points": 100,
+      "question": "Колко члена има групата ни в Messenger?",
+      "answer": "10"
+    },
+    {
+      "id": "test-002",
+      "category": "Компанията",
+      "points": 200,
+      "question": "Колко висшисти има в компанията?",
+      "answer": "5"
+    },
+    {
+      "id": "test-003",
+      "category": "Компанията",
+      "points": 300,
+      "question": "Кой е създател на групата в Messenger?",
+      "answer": "Мерка"
+    },
+    {
+      "id": "test-004",
+      "category": "Компанията",
+      "points": 400,
+      "question": "Какво подарихме на Монката за 26ия му рожден ден?",
+      "answer": "Уред за Пица на Ариете + слънчеви очила"
+    },
+    {
+      "id": "test-005",
+      "category": "Компанията",
+      "points": 500,
+      "question": "Как се казва селото, в което е къщата, където ходихме през 2025 година?",
+      "answer": "село Реселец"
+    },
+    {
+      "id": "test-011",
+      "category": "Разград",
+      "points": 100,
+      "question": "Как се е казвал древният римски град, чиито останки се намират край днешен Разград?",
+      "answer": "Абритус"
+    },
+    {
+      "id": "test-012",
+      "category": "Разград",
+      "points": 200,
+      "question": "Кое е заведението, което се намира на „тоалетните“?",
+      "answer": "N-Joy"
+    },
+    {
+      "id": "test-013",
+      "category": "Разград",
+      "points": 300,
+      "question": "Как се казва собственикът на SOHO bar&dinner?",
+      "answer": "Мариян"
+    },
+    {
+      "id": "test-014",
+      "category": "Разград",
+      "points": 400,
+      "question": "Какво е разстоянието в километри от табелата, обозначаваща края на Разград, до отбивката за местността „Пчелина“? Допустимо отклонение: ±250 метра.",
+      "answer": "4,96км (Диапазон на верни отговори - 4,71км - 5,21км)"
+    },
+    {
+      "id": "test-015",
+      "category": "Разград",
+      "points": 500,
+      "question": "Колко общо населени места има на територията на област Разград? Допустимо отклонение: ±5 населени места.",
+      "answer": "103"
+    },
+    {
+      "id": "test-016",
+      "category": "Познай кой е написал поста",
+      "points": 100,
+      "question": "Някой знае ли как се паузира с Fraps...",
+      "answer": "Божидар Христов",
+      "postDate": "Ноември 2012"
+    },
+    {
+      "id": "test-017",
+      "category": "Познай кой е написал поста",
+      "points": 200,
+      "question": "ИСКАМЕ ВАКАНЦИЯ! НЕ МОЖЕ ВЪНКА ДА Е -21 ГРАДУСА И НИЕ ДА ХОДИМ НА ДАСКАЛО ... НЕКА ВСЕКИ СИ ГО КОПИРА НА ПРОФИЛА !!! :@",
+      "answer": "Тешката",
+      "postDate": "Януари 2013"
+    },
+    {
+      "id": "test-018",
+      "category": "Познай кой е написал поста",
+      "points": 300,
+      "question": "0690-хмм тиии сиии едно мноого ама много хубаво момиче забавна сии и тряя да дойдеш пак у баба си !!! ❤ :**",
+      "answer": "Монката",
+      "postDate": "Ноември 2012"
+    },
+    {
+      "id": "test-019",
+      "category": "Познай кой е написал поста",
+      "points": 400,
+      "question": "ne mi pi6ete gledam \"transporter 3\"",
+      "answer": "Николай",
+      "postDate": "Декември 2011"
+    },
+    {
+      "id": "test-020",
+      "category": "Познай кой е написал поста",
+      "points": 500,
+      "question": "life sucks when love someone and he didn't care .. 🙁 :x",
+      "answer": "Алекс",
+      "postDate": "Декември 2012"
+    },
+    {
+      "id": "test-021",
+      "category": "Под Прикритие",
+      "points": 100,
+      "question": "Какъв е прякорът на Росен Гацов?",
+      "answer": "Куката"
+    },
+    {
+      "id": "test-022",
+      "category": "Под Прикритие",
+      "points": 200,
+      "question": "Кой актьор играе Емил Попов?",
+      "answer": "Владимир Пенев."
+    },
+    {
+      "id": "test-023",
+      "category": "Под Прикритие",
+      "points": 300,
+      "question": "Как се казва заведението на Джаро?",
+      "answer": "Планет"
+    },
+    {
+      "id": "test-024",
+      "category": "Под Прикритие",
+      "points": 400,
+      "question": "Как се казва полицайят, който доносничи на Джаро и е изигран от Деян Донков?",
+      "answer": "Васил Николов"
+    },
+    {
+      "id": "test-025",
+      "category": "Под Прикритие",
+      "points": 500,
+      "question": "Как се казва четвъртият полицай от старата група на Попов, Джаро и Миронов?",
+      "answer": "Константин „Стенли“ Стелянов"
+    },
+    {
+      "id": "music-100",
+      "question": "Чуй откъса. Назови песента и изпълнителя.",
+      "answer": "„Аз искам“ — Революция Z",
+      "category": "Музика",
+      "clipStart": 0,
+      "clipDuration": 12,
+      "points": 100,
+      "audio": "assets/music/revolyutsiya-z-az-iskam.mp3"
+    },
+    {
+      "id": "music-200",
+      "question": "Чуй откъса. Назови песента и изпълнителя.",
+      "answer": "„Две следи“ — D2",
+      "category": "Музика",
+      "clipStart": 0,
+      "clipDuration": 12,
+      "points": 200,
+      "audio": "assets/music/d2-dve-sledi.mp3"
+    },
+    {
+      "id": "music-300",
+      "question": "Чуй откъса. Назови песента и изпълнителя.",
+      "answer": "„Единствени“ — Слави Трифонов и Софи Маринова",
+      "category": "Музика",
+      "clipStart": 0,
+      "clipDuration": 12,
+      "points": 300,
+      "audio": "assets/music/slavi-trifonov-sofi-marinova-edinstveni.mp3"
+    },
+    {
+      "id": "music-400",
+      "question": "Чуй откъса. Назови песента и изпълнителя.",
+      "answer": "„Дяволско желание“ — Преслава",
+      "category": "Музика",
+      "clipStart": 0,
+      "clipDuration": 12,
+      "points": 400,
+      "audio": "assets/music/preslava-dyavolsko-zhelanie.mp3"
+    },
+    {
+      "id": "music-500",
+      "question": "Чуй откъса. Назови песента и изпълнителя.",
+      "answer": "„За тебе хората говорят“ — Тони Димитрова",
+      "category": "Музика",
+      "clipStart": 0,
+      "clipDuration": 12,
+      "points": 500,
+      "audio": "assets/music/toni-dimitrova-za-tebe-horata-govoryat.mp3"
+    },
+    {
+      "id": "celeb-100",
+      "answer": "Никола Цолов",
+      "question": "Коя известна личност е на снимката?",
+      "points": 100,
+      "category": "Български известни личности",
+      "image": "assets/questions/celebrities/nikola-tsolov.jpg"
+    },
+    {
+      "id": "celeb-200",
+      "answer": "Ая Минкова",
+      "question": "Коя известна личност е на снимката?",
+      "points": 200,
+      "category": "Български известни личности",
+      "image": "assets/questions/celebrities/aya-minkova.png"
+    },
+    {
+      "id": "celeb-300",
+      "answer": "Цветана Манева",
+      "question": "Коя известна личност е на снимката?",
+      "points": 300,
+      "category": "Български известни личности",
+      "image": "assets/questions/celebrities/tsvetana-maneva.png"
+    },
+    {
+      "id": "celeb-400",
+      "answer": "Джон Атанасов",
+      "question": "Коя известна личност е на снимката?",
+      "points": 400,
+      "category": "Български известни личности",
+      "image": "assets/questions/celebrities/john-atanasoff.jpg"
+    },
+    {
+      "id": "celeb-500",
+      "answer": "Елисавета Багряна",
+      "question": "Коя известна личност е на снимката?",
+      "points": 500,
+      "category": "Български известни личности",
+      "image": "assets/questions/celebrities/elisaveta-bagryana.jpg"
+    }
+  ],
+  "categories": [
+    "Български известни личности",
+    "Компанията",
+    "Музика",
+    "Разград",
+    "Познай кой е написал поста",
+    "Под Прикритие"
+  ]
 }
